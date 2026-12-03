@@ -1,199 +1,123 @@
 /**
  * ============================================================================
- * 老犬照護日記 — 文章與推薦好物資料檔
+ * 老犬照護日記 — 專欄文章與實測選物資料檔（共 15 篇）
  * ============================================================================
- * 【日後替換圖片與單一商品連結說明】
- * 1. 更換文章封面圖：
- *    將對應文章的 `coverImageUrl` 從 "" 改成圖片路徑或網址（例如 "images/article-1.jpg"），
- *    網頁就會自動顯示您的真實照片，取代預設的手繪風插畫。
+ * 【日後補圖與修改連結說明】
+ * 1. 補上文章封面照片：
+ *    把對應文章的 `coverImageUrl: ''` 改成照片路徑（例如 'images/my-photo.jpg'），
+ *    網頁就會自動顯示實拍照片，取代預留框。
+ *    （※ images 資料夾內另備有 paw-sticker-3.jpg 可供後續搭配使用）
  *
- * 2. 更換「飼主私心好物推薦框」商品圖片與商品網址：
- *    - `productImageUrl`：填入商品照片路徑或網址即可取代手繪商品圖。
- *    - `productUrl`：目前預設為總店網址 'https://bits-things.minimifu.chatgpt.site/'，
- *      日後可直接改成單一商品頁網址（例如 'https://bits-things.minimifu.chatgpt.site/products/paw-pad'）。
+ * 2. 修改經銷商品連結或補上待上架商品連結：
+ *    - `recommendation.type`:
+ *        'dealer'  -> 顯示「經銷嚴選好物推薦」框與購買按鈕
+ *        'share'   -> 顯示「純粹好物分享／無販售」筆記框
+ *        'pending' -> 顯示「選品測試中／敬請期待」預留框
+ *    - `recommendation.productUrl`: 目前總店為 'https://bits-things.minimifu.chatgpt.site/'，
+ *      日後可直接換成單一商品頁網址；'pending' 文章補上網址並把 type 改為 'dealer' 即可開賣。
  * ============================================================================
  */
 
 window.DIARY_ARTICLES = [
+  /* ==================== 既有實測專欄（已置入實拍照片） ==================== */
   {
     id: 'non-slip-home-setup',
-    title: '老狗地板打滑怎麼辦？防滑腳貼與居家動線改造心得',
+    title: '老狗居家防滑改造｜防滑腳貼與居家動線實測心得',
     category: '居家防滑與保暖',
     date: '2026.11.18',
     readTime: '約 4 分鐘閱讀',
+    isDealerPick: true,
     summary:
-      '後腳突然像劈腿一樣滑開，其實不是狗狗偷懶，而是肌肉流失加上磁磚太滑。分享我家把「打滑熱區」變成安心步道的實測順序，與防滑腳貼怎麼貼才不咬毛！',
-    coverImageUrl: '',
-    coverSvg: `
-      <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="居家防滑地板與腳掌貼插畫">
-        <rect width="480" height="270" fill="#FDF5EA"/>
-        <!-- 溫暖木地板線條 -->
-        <path d="M0 195H480M0 232H480" stroke="#E8D2BA" stroke-width="2"/>
-        <path d="M90 195V232M240 195V232M380 195V232M160 232V270M310 232V270" stroke="#E8D2BA" stroke-width="1.8"/>
-        <!-- 圓弧防滑地墊 -->
-        <ellipse cx="240" cy="202" rx="165" ry="42" fill="#F6D8B8" stroke="#8C5A3C" stroke-width="2.5"/>
-        <ellipse cx="240" cy="200" rx="144" ry="30" fill="#FFFDF8" stroke="#E8985E" stroke-width="2" stroke-dasharray="6 6"/>
-        <!-- 可愛站立小老狗背面與側身 -->
-        <path d="M170 155C170 120 202 104 242 108C276 112 292 134 292 162L292 192C292 199 282 200 280 192L278 172H194L190 194C188 201 178 201 176 193L170 155Z" fill="#F0C69B" stroke="#8C5A3C" stroke-width="2.5" stroke-linejoin="round"/>
-        <!-- 尾巴 -->
-        <path d="M290 138C310 128 322 114 316 102C312 94 300 98 302 110" stroke="#8C5A3C" stroke-width="2.5" stroke-linecap="round"/>
-        <!-- 頭部 -->
-        <circle cx="164" cy="116" r="32" fill="#F2C89E" stroke="#8C5A3C" stroke-width="2.5"/>
-        <path d="M142 96C134 74 146 66 158 84" fill="#D99B66" stroke="#8C5A3C" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M180 88C190 68 202 74 194 96" fill="#D99B66" stroke="#8C5A3C" stroke-width="2.4" stroke-linejoin="round"/>
-        <!-- 白臉頰與微笑 -->
-        <ellipse cx="152" cy="124" rx="16" ry="12" fill="#FFFDF9"/>
-        <circle cx="149" cy="112" r="2.6" fill="#8C5A3C"/>
-        <circle cx="171" cy="112" r="2.6" fill="#8C5A3C"/>
-        <ellipse cx="144" cy="122" rx="4.5" ry="3.2" fill="#8C5A3C"/>
-        <path d="M148 128C152 132 158 131 160 127" stroke="#8C5A3C" stroke-width="2" stroke-linecap="round"/>
-        <!-- 腳底貼示範放大氣泡 -->
-        <circle cx="372" cy="96" r="52" fill="#FFFDF9" stroke="#8C5A3C" stroke-width="2.4"/>
-        <path d="M322 122L302 146" stroke="#8C5A3C" stroke-width="2" stroke-dasharray="4 4"/>
-        <ellipse cx="372" cy="106" rx="18" ry="15" fill="#E8985E" opacity="0.35" stroke="#8C5A3C" stroke-width="2"/>
-        <circle cx="352" cy="83" r="6" fill="#E8985E" opacity="0.45" stroke="#8C5A3C" stroke-width="1.8"/>
-        <circle cx="366" cy="74" r="6" fill="#E8985E" opacity="0.45" stroke="#8C5A3C" stroke-width="1.8"/>
-        <circle cx="381" cy="74" r="6" fill="#E8985E" opacity="0.45" stroke="#8C5A3C" stroke-width="1.8"/>
-        <circle cx="394" cy="84" r="6" fill="#E8985E" opacity="0.45" stroke="#8C5A3C" stroke-width="1.8"/>
-        <!-- 愛心點綴 -->
-        <path d="M90 78C90 78 78 70 78 62C78 58 81 55 85 55C87.5 55 89 56.5 90 58C91 56.5 92.5 55 95 55C99 55 102 58 102 62C102 70 90 78 90 78Z" fill="#E8985E"/>
-      </svg>
-    `,
+      '後腳突然往兩側滑開，往往不是狗狗偷懶，而是肌力流失加上地板太滑。整理我們幫 Mini 奶奶把居家「打滑熱區」改成安心步道的實測步驟與防滑腳貼紀錄。',
+    coverImageUrl: 'images/paw-sticker-1.jpg',
     content: `
       <p>
-        大概從家裡老寶貝 11 歲那年秋天開始，我第一次注意到他站起來時後腳會微微發抖。剛開始以為只是睡麻了，直到某天晚上他想走去喝水，在拋光石英磚上突然像「劈腿」一樣往兩側滑開，抬起頭用有點慌張的眼神看我，那一刻真的好心疼。
-      </p>
-      <p>
-        獸醫提醒我，老犬後肢肌力下降之後，每次在光滑地板打滑，都會對髖關節、膝蓋與腰椎造成二次拉傷；久了甚至會讓狗狗因為「害怕站起來」而不敢走去喝水或上廁所。
+        照顧高齡臘腸犬的這幾年，最常讓人心頭一緊的瞬間，就是看見牠想走去喝水，後腳卻在光滑地板上往兩側劈腿滑開。獸醫提醒我們，老犬後肢肌力下降後，每一次打滑都會對腰椎、髖關節與膝蓋造成額外拉扯；久了甚至會讓狗狗因為害怕跌倒而減少走動。
       </p>
 
-      <h3>先做「動線健檢」，不用一次鋪滿整間屋子</h3>
+      <h3>先做「動線健檢」，針對熱區優先防滑</h3>
       <p>
-        一開始我也曾想過把客廳全部鋪滿巧拼，但實際住起來才發現縫隙卡毛又難清潔。後來我改用<strong>「熱區鋪墊＋局部腳底防滑」</strong>的雙軌策略，效果反而更穩定也更好維持：
+        其實不必一口氣把整間屋子鋪滿地墊，只要先找出狗狗每天反覆經過的路線，採用「熱區止滑地墊＋腳底防滑腳貼」雙軌搭配，就很容易維持清潔又安全：
       </p>
 
       <div class="article-tip-box">
-        <p class="article-tip-title">📝 我家優先改造的 3 個黃金動線</p>
+        <p class="article-tip-title">居家優先改造的 3 個動線節點</p>
         <ul class="article-tip-list">
-          <li><strong>睡窩起身處：</strong>睡醒關節最僵硬，床邊 1 公尺內一定要有踩得穩的止滑地墊。</li>
-          <li><strong>飯碗與水碗下方：</strong>低頭吃飯時重心往前、後腳需要出力支撐，放一塊防潑水止滑墊差很多。</li>
-          <li><strong>走廊轉彎處與門檻：</strong>轉彎最容易側滑，用條狀止滑墊串成「安心步道」。</li>
+          <li><strong>睡窩起身處：</strong>睡醒關節較僵硬，床邊 1 公尺內確保踩踏穩固。</li>
+          <li><strong>飯碗與水碗下方：</strong>低頭進食與喝水時重心前移，後腳需要穩固支撐點。</li>
+          <li><strong>走廊轉彎處與門檻：</strong>轉向最容易側滑，用防滑地墊串連成安心通道。</li>
         </ul>
       </div>
 
-      <h3>防滑腳貼怎麼選、怎麼貼才不咬毛？</h3>
+      <h3>實拍對照：防滑腳貼黏貼位置與抓地力觀察</h3>
       <p>
-        地墊能照顧到室內主要路徑，但走出門搭電梯、去醫院看診的亮面磁磚還是很滑。這時候<strong>「低敏矽膠防滑腳貼」</strong>就是很好的輔助！
+        室內動線之外，帶去醫院診間或踏上磁磚地面時，防滑腳貼就是守住足部抓地力的最後一道防線。貼之前先修剪腳底多餘雜毛並擦乾肉墊油脂，服貼度會更好。
       </p>
-      <p>
-        貼之前有兩個小秘訣：第一，一定要先把腳底多餘的雜毛修剪乾淨，再用乾布擦掉腳掌油脂，這樣貼片才會服貼在肉墊上、不會扯到毛髮；第二，建議從「兩隻後腳」開始貼起，讓狗狗先適應腳底踏實的感覺。現在每次看到他能穩穩走到玄關迎接我，就覺得這一點小改變太值得了。
-      </p>
+
+      <div class="article-photo-pair">
+        <figure class="photo-card">
+          <img src="images/paw-sticker-1.jpg" alt="老犬居家防滑腳貼實拍圖一">
+          <figcaption>實拍紀錄 01｜修剪腳底雜毛後貼合肉墊，提供穩定摩擦力</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="images/paw-sticker-2.jpg" alt="老犬居家防滑腳貼實拍圖二">
+          <figcaption>實拍紀錄 02｜站立與轉身時腳掌著地更踏實，減少後腳打滑</figcaption>
+        </figure>
+      </div>
     `,
     recommendation: {
-      productName: '低敏透氣老犬止滑腳貼（48片裝／溫和醫用背膠）',
-      productImageUrl: '',
-      productSvg: `
-        <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="18" y="24" width="144" height="132" rx="22" fill="#FFF7EC" stroke="#8C5A3C" stroke-width="2.5"/>
-          <circle cx="90" cy="96" r="46" fill="#FDEBD7" stroke="#E8985E" stroke-width="2" stroke-dasharray="5 5"/>
-          <ellipse cx="90" cy="108" rx="21" ry="17" fill="#E8985E" stroke="#8C5A3C" stroke-width="2.4"/>
-          <circle cx="66" cy="82" r="7.5" fill="#E8985E" stroke="#8C5A3C" stroke-width="2.2"/>
-          <circle cx="82" cy="70" r="7.5" fill="#E8985E" stroke="#8C5A3C" stroke-width="2.2"/>
-          <circle cx="99" cy="70" r="7.5" fill="#E8985E" stroke="#8C5A3C" stroke-width="2.2"/>
-          <circle cx="114" cy="82" r="7.5" fill="#E8985E" stroke="#8C5A3C" stroke-width="2.2"/>
-          <path d="M82 108H98M90 100V116" stroke="#FFFDF9" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      `,
+      type: 'dealer',
+      badge: '經銷嚴選｜居家防滑推薦',
+      productName: 'LOOBANI 透氣防滑腳貼（高齡犬友善止滑款）',
+      productImageUrl: 'images/paw-sticker-2.jpg',
       review:
-        '我最在意撕下來會不會黏痛肉墊！這款背膠撕除時溫和不殘膠，矽膠顆粒抓地力很夠，貼在後腳肉墊上大約可撐 4～5 天。去醫院滑溜溜的地板也能走得很穩。',
+        '矽膠止滑顆粒抓地力穩固，背膠溫和不傷肉墊、撕除不易殘膠，且透氣設計不影響狗狗腳掌散熱，是家裡 16 歲 Mini 奶奶日常最實用的居家防護。',
       productUrl: 'https://bits-things.minimifu.chatgpt.site/',
       buttonText: '前往選物總店看看 ↗'
     }
   },
   {
     id: 'winter-heating-pad-guide',
-    title: '冬天半夜不再發抖！寵物電熱毯與近紅外線熱敷墊挑選指南',
+    title: '冬季關節保暖與熱敷墊挑選｜讓老狗半夜不再發抖的暖墊指南',
     category: '居家防滑與保暖',
     date: '2026.11.25',
     readTime: '約 5 分鐘閱讀',
+    isDealerPick: true,
     summary:
-      '老狗體溫調節能力變弱，冷氣團一來常在半夜縮成一團發抖、關節僵硬。這篇整理了電熱毯與遠／近紅外線熱敷墊的溫差重點、防低溫燙傷安全守則！',
-    coverImageUrl: '',
-    coverSvg: `
-      <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="老狗在暖呼呼電熱毯上安心熟睡插畫">
-        <rect width="480" height="270" fill="#FDF3E7"/>
-        <!-- 夜晚窗外月亮星星 -->
-        <rect x="44" y="34" width="94" height="94" rx="16" fill="#4A3224" opacity="0.1" stroke="#8C5A3C" stroke-width="2"/>
-        <path d="M84 58C74 62 72 78 82 86C90 92 102 90 106 82C94 84 82 74 84 58Z" fill="#E8985E"/>
-        <circle cx="112" cy="60" r="2.5" fill="#8C5A3C"/>
-        <circle cx="68" cy="96" r="2" fill="#8C5A3C"/>
-        <!-- 溫暖熱氣波紋 -->
-        <path d="M180 72C186 62 174 52 180 42" stroke="#E8985E" stroke-width="3" stroke-linecap="round"/>
-        <path d="M235 64C241 54 229 44 235 34" stroke="#E8985E" stroke-width="3" stroke-linecap="round"/>
-        <path d="M290 72C296 62 284 52 290 42" stroke="#E8985E" stroke-width="3" stroke-linecap="round"/>
-        <!-- 電熱墊本體 -->
-        <rect x="115" y="168" width="275" height="66" rx="28" fill="#E8985E" opacity="0.88" stroke="#8C5A3C" stroke-width="2.6"/>
-        <rect x="132" y="176" width="241" height="46" rx="20" fill="#FFF7EB" stroke="#8C5A3C" stroke-width="2" stroke-dasharray="6 5"/>
-        <!-- 溫控器線 -->
-        <path d="M390 202C418 202 426 226 446 226" stroke="#8C5A3C" stroke-width="2.5" stroke-linecap="round"/>
-        <rect x="406" y="182" width="32" height="22" rx="7" fill="#FFFDF9" stroke="#8C5A3C" stroke-width="2"/>
-        <circle cx="422" cy="193" r="4" fill="#E8985E"/>
-        <!-- 熟睡捲起來的老狗狗 -->
-        <ellipse cx="250" cy="158" rx="84" ry="42" fill="#F2C89E" stroke="#8C5A3C" stroke-width="2.6"/>
-        <circle cx="195" cy="144" r="30" fill="#F5D3AE" stroke="#8C5A3C" stroke-width="2.6"/>
-        <!-- 垂耳 -->
-        <path d="M174 128C164 140 166 158 176 160C184 162 188 148 186 136" fill="#D99B66" stroke="#8C5A3C" stroke-width="2.3"/>
-        <!-- 熟睡閉眼與Zzz -->
-        <path d="M188 143C192 147 199 147 203 143" stroke="#8C5A3C" stroke-width="2.4" stroke-linecap="round"/>
-        <ellipse cx="182" cy="152" rx="4" ry="3" fill="#8C5A3C"/>
-        <path d="M214 110H225L214 122H226" stroke="#8C5A3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M232 95H240L232 104H241" stroke="#8C5A3C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    `,
+      '高齡犬體溫調節能力變弱，冷氣團一來常在半夜手腳冰冷、關節僵硬。整理寵物電熱毯與遠紅外線熱敷墊的挑選重點與防低溫燙傷安全守則。',
+    coverImageUrl: 'images/cirius-heatpad.jpg',
     content: `
       <p>
-        以前年輕的時候，我家狗狗冬天總是喜歡趴在磁磚上散熱；但過了 12 歲之後，某天凌晨三點我起床上廁所，摸到他的耳朵跟肉墊冰冰涼涼的，身體還一抽一抽地微微發抖，才驚覺老犬的新陳代謝與末梢循環已經跟以前不一樣了。
-      </p>
-      <p>
-        保暖做好了，不只是睡得安穩，對老犬晨起的關節僵硬、甚至腸胃舒適度都有很大的幫助。但市面上寵物電熱毯跟熱敷墊百百種，到底該怎麼挑才不會燙傷、又能暖到深處？
+        隨著毛孩邁入高齡，末梢血液循環與體溫調節能力都會明顯下降。很多飼主會注意到，以前年輕時總愛趴在磁磚散熱的狗狗，年紀大了之後在秋冬或冷氣房裡，半夜耳朵與腳掌常常冰冰涼涼的，甚至出現輕微發抖或晨起關節僵硬。
       </p>
 
-      <h3>一般電熱毯 vs. 近紅外線溫敷墊的差別</h3>
+      <figure class="article-photo-single">
+        <img src="images/cirius-heatpad.jpg" alt="韓國 Cirius Pet 遠紅外線寵物熱敷墊實拍圖">
+        <figcaption>日常照護實拍｜遠紅外線溫熱墊提供穩定溫和的保暖層，舒緩老犬腰背緊繃</figcaption>
+      </figure>
+
+      <h3>一般電熱毯與遠紅外線熱敷墊的差異</h3>
       <p>
-        <strong>傳統電熱毯</strong>主要是靠電熱絲加熱表布，表面很快就暖呼呼的，適合舖在睡窩裡當作全身恆溫保暖；而<strong>近紅外線熱敷墊</strong>則多了一層溫和滲透的熱傳導特性，很適合在冬天幫老狗局部熱敷後腰與髖關節，舒緩緊繃肌肉。
+        傳統電熱毯多靠表面發熱絲加溫，主要提升表層觸感溫度；而遠紅外線熱敷墊能提供較均勻柔和的溫熱滲透感，更適合用於照護老犬的腰背與關節保暖，不會有局部過燙的不適感。
       </p>
 
       <div class="article-tip-box">
-        <p class="article-tip-title">🛡️ 老犬用加熱墊必看的 4 個安全守則</p>
+        <p class="article-tip-title">老犬熱敷墊安全挑選 4 原則</p>
         <ul class="article-tip-list">
-          <li><strong>恆溫與定時不可少：</strong>優先選「38°C～42°C 低溫段」＋「自動斷電定時」，避免睡沉後低溫燙傷。</li>
-          <li><strong>一定要留「退熱區」：</strong>墊子只放睡床的 2/3 面積，狗狗覺得熱時能自己翻身挪到旁邊涼一點的地方。</li>
-          <li><strong>防咬電線管與防水內層：</strong>老狗偶爾漏尿或舔拭，有防潑水可拆洗外罩才安全好清理。</li>
-          <li><strong>鋪一層薄棉布：</strong>不要讓肚子皮膚直接貼著發熱面一整晚，多一層薄純棉毯最舒服。</li>
+          <li><strong>精準恆溫與定時功能：</strong>避免睡沉後發生低溫燙傷，建議選擇低電磁波與多段控溫設計。</li>
+          <li><strong>保留床鋪「退熱區」：</strong>熱敷墊佔睡窩約 2/3 面積即可，讓狗狗覺得太暖時能自由挪動。</li>
+          <li><strong>親膚可水洗外層：</strong>老犬偶有漏尿或舔拭習慣，好拆洗、耐清潔的布料非常關鍵。</li>
+          <li><strong>電線防咬保護：</strong>尤其是雙犬或多寵家庭，有保護套的電源線更令人安心。</li>
         </ul>
       </div>
-
-      <h3>我的深夜暖窩小儀式</h3>
-      <p>
-        現在每天睡前，我會先開中溫預熱 15 分鐘，等他進去窩著之後再轉成 38°C 微溫定時 4 小時，外面再蓋一條輕柔的小被子。每次看他把下巴擱在暖暖的墊子上發出滿足的嘆氣聲，整個房間都跟著療癒起來。
-      </p>
     `,
     recommendation: {
-      productName: '安心恆溫防潑水寵物熱敷暖墊（含定時溫控／可拆洗羊羔絨套）',
-      productImageUrl: '',
-      productSvg: `
-        <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="18" y="24" width="144" height="132" rx="22" fill="#FFF7EC" stroke="#8C5A3C" stroke-width="2.5"/>
-          <rect x="34" y="72" width="112" height="58" rx="18" fill="#E8985E" stroke="#8C5A3C" stroke-width="2.4"/>
-          <rect x="44" y="80" width="92" height="42" rx="12" fill="#FFFDF9" stroke="#8C5A3C" stroke-width="1.8" stroke-dasharray="4 4"/>
-          <path d="M68 58C72 50 64 44 68 36" stroke="#E8985E" stroke-width="3" stroke-linecap="round"/>
-          <path d="M90 54C94 46 86 40 90 32" stroke="#E8985E" stroke-width="3" stroke-linecap="round"/>
-          <path d="M112 58C116 50 108 44 112 36" stroke="#E8985E" stroke-width="3" stroke-linecap="round"/>
-          <text x="90" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#8C5A3C">38°C 暖呼呼</text>
-        </svg>
-      `,
+      type: 'dealer',
+      badge: '經銷嚴選｜保暖照護推薦',
+      productName: '韓國 Cirius Pet 遠紅外線寵物電熱毯',
+      productImageUrl: 'images/cirius-heatpad.jpg',
       review:
-        '這塊最棒的是有 6 段溫控跟 2/4/8 小時定時，外層絨毛套摸起來像雲朵一樣柔軟，內裡防水不怕老狗半夜漏尿。電線還有不鏽鋼防咬保護，睡過夜完全安心。',
+        '韓國專利遠紅外線溫熱技術加上精準控溫與柔軟親膚材質，是 16 歲 Mini 奶奶每天離不開的專屬保養床。因為兩姊妹實測太有感，我們也正式取得台灣總代理授權經銷。',
       productUrl: 'https://bits-things.minimifu.chatgpt.site/',
       buttonText: '前往選物總店看看 ↗'
     }
@@ -202,176 +126,507 @@ window.DIARY_ARTICLES = [
     id: 'nosework-dementia-prevention',
     title: '預防老犬失智！每天 15 分鐘嗅聞玩具陪玩日記',
     category: '嗅聞與防失智',
-    date: '2026.12.01',
+    date: '2026.11.28',
     readTime: '約 4 分鐘閱讀',
+    isDealerPick: false,
     summary:
-      '視力與聽力慢慢退化時，「鼻子」往往是老犬最後依然敏銳的感官！分享我們每天晚餐後的 15 分鐘嗅聞小遊戲，怎麼讓大腦保持活力又睡得更香甜。',
+      '當視力與聽力慢慢退化，「鼻子」往往是老犬最後依然敏銳的感官。分享每天晚飯後 15 分鐘的溫柔嗅聞互動，如何幫助大腦保持活力並安定睡眠。',
     coverImageUrl: '',
-    coverSvg: `
-      <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="老狗開心玩嗅聞墊尋找零食插畫">
-        <rect width="480" height="270" fill="#FDF6EC"/>
-        <!-- 花朵形狀嗅聞墊 -->
-        <path d="M180 186C198 152 248 144 294 152C334 158 368 180 374 206C380 228 336 242 276 240C214 238 168 214 180 186Z" fill="#F4C08E" stroke="#8C5A3C" stroke-width="2.5"/>
-        <!-- 布條皺褶裝飾 -->
-        <path d="M214 188C222 172 242 172 250 188" fill="#FFF8EE" stroke="#8C5A3C" stroke-width="2" stroke-linecap="round"/>
-        <path d="M254 196C264 176 286 176 294 196" fill="#E8985E" opacity="0.85" stroke="#8C5A3C" stroke-width="2" stroke-linecap="round"/>
-        <path d="M296 188C306 172 326 174 334 190" fill="#FFF8EE" stroke="#8C5A3C" stroke-width="2" stroke-linecap="round"/>
-        <path d="M236 212C246 196 266 196 274 212" fill="#FFF8EE" stroke="#8C5A3C" stroke-width="2" stroke-linecap="round"/>
-        <!-- 藏在裡面的小肉乾 -->
-        <circle cx="274" cy="186" r="6" fill="#8C5A3C"/>
-        <circle cx="316" cy="184" r="5" fill="#8C5A3C"/>
-        <!-- 專注低頭嗅聞的狗狗 -->
-        <path d="M92 178C92 140 124 124 158 130C188 136 202 158 198 194L194 212H110L92 178Z" fill="#F0C69B" stroke="#8C5A3C" stroke-width="2.5" stroke-linejoin="round"/>
-        <circle cx="182" cy="146" r="30" fill="#F2C89E" stroke="#8C5A3C" stroke-width="2.5"/>
-        <path d="M168 124C160 104 176 100 184 120" fill="#D99B66" stroke="#8C5A3C" stroke-width="2.3"/>
-        <ellipse cx="206" cy="156" rx="14" ry="10" fill="#FFFDF9"/>
-        <circle cx="216" cy="155" r="4.5" fill="#8C5A3C"/>
-        <path d="M182 142C186 138 192 138 195 142" stroke="#8C5A3C" stroke-width="2.2" stroke-linecap="round"/>
-        <!-- 嗅聞氣味波浪線 -->
-        <path d="M226 156C236 150 242 162 252 156" stroke="#E8985E" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M230 168C240 162 246 174 256 168" stroke="#E8985E" stroke-width="2.4" stroke-linecap="round"/>
-        <!-- 快樂音符 / 星星 -->
-        <path d="M138 82L142 90L150 94L142 98L138 106L134 98L126 94L134 90L138 82Z" fill="#E8985E"/>
-        <circle cx="348" cy="108" r="14" fill="#FDEBD7" stroke="#8C5A3C" stroke-width="2" stroke-dasharray="3 3"/>
-        <text x="348" y="113" text-anchor="middle" font-size="13" font-weight="bold" fill="#8C5A3C">15m</text>
-      </svg>
-    `,
+    placeholderLabel: 'PHOTO PLACEHOLDER · 嗅聞陪玩日常實拍預留框',
     content: `
       <p>
-        很多飼主跟我一樣，一開始聽到「犬類認知障礙（老犬失智）」都會有點緊張，尤其看到狗狗偶爾在角落發呆、或是日夜顛倒半夜嗚咽時，心裡總會慌一下。
+        面對犬類認知障礙（俗稱老犬失智），許多飼主看到毛孩在角落發呆、日夜顛倒或焦慮繞圈時，常會感到無力。其實高齡犬很多時候是因為散步時間縮短、日常刺激減少，導致大腦提早「進入休眠」。
       </p>
       <p>
-        後來我發現，其實老狗只是活動量變少了、外界刺激不夠，大腦才容易「提早打瞌睡」。當散步沒辦法像年輕時一次走一小時，<strong>「嗅聞」就是成本最低、也最不傷關節的大腦體操！</strong>
+        當關節已經不適合長時間奔跑跳躍，<strong>「嗅聞」就是零衝擊、高效率的大腦體操</strong>。專注聞氣味並用鼻頭與前腳翻找零食，能同時動用判斷力與記憶力。
       </p>
-
-      <h3>為什麼嗅聞 15 分鐘，能讓老狗大腦重新亮起來？</h3>
-      <p>
-        狗狗大腦中負責處理氣味的區域比例非常大，專注聞味道、用鼻子和前腳翻找零食時，需要同時動用判斷力、記憶力與專注力。研究與實務經驗都顯示，15 分鐘專注的嗅聞消耗的精神能量，幾乎抵得上散步半小時，而且完全不會增加膝蓋負擔。
-      </p>
-
       <div class="article-tip-box">
-        <p class="article-tip-title">🌸 陪老犬玩嗅聞的溫柔三步驟</p>
+        <p class="article-tip-title">高齡犬嗅聞陪玩 3 個溫柔技巧</p>
         <ul class="article-tip-list">
-          <li><strong>難度從「一眼看得到」開始：</strong>老犬如果找太久會挫折放棄，前幾天先把零食放在最表層，讓牠立刻有成就感！</li>
-          <li><strong>選擇柔和刷毛布料：</strong>挑不刮鼻子、可丟洗衣機的搖粒絨嗅聞墊或立體布偶，保護老犬敏感的鼻頭。</li>
-          <li><strong>控制在 10～15 分鐘：</strong>在牠還意猶未盡時就收起來並給予溫柔摸摸，留住「好好玩」的記憶。</li>
+          <li><strong>難度從「一眼看得到」開始：</strong>避免過難產生挫折，先讓牠輕鬆成功建立成就感。</li>
+          <li><strong>選擇柔軟不磨鼻的材質：</strong>保護老犬較敏感乾燥的鼻頭與牙齦。</li>
+          <li><strong>每次 10～15 分鐘即可：</strong>在情緒最愉悅時結束並給予溫柔撫摸。</li>
         </ul>
       </div>
-
-      <h3>晚飯後的小小親子時間</h3>
-      <p>
-        現在每天晚上八點，只要我拿出那個向日葵造型的嗅聞墊，他原本垂垂的耳朵就會立刻豎起來，開心地搖著尾巴等我藏好凍乾。玩完喝點溫水，沒多久就安心去睡覺，半夜起來焦慮繞圈的次數也真的少了好多。
-      </p>
     `,
     recommendation: {
-      productName: '可機洗柔感立體向日葵嗅聞墊（老犬低挫折入門款）',
-      productImageUrl: '',
-      productSvg: `
-        <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="18" y="24" width="144" height="132" rx="22" fill="#FFF7EC" stroke="#8C5A3C" stroke-width="2.5"/>
-          <circle cx="90" cy="90" r="44" fill="#FDEBD7" stroke="#8C5A3C" stroke-width="2.2"/>
-          <circle cx="90" cy="54" r="14" fill="#E8985E" opacity="0.85" stroke="#8C5A3C" stroke-width="2"/>
-          <circle cx="122" cy="72" r="14" fill="#F4B28C" stroke="#8C5A3C" stroke-width="2"/>
-          <circle cx="122" cy="108" r="14" fill="#E8985E" opacity="0.85" stroke="#8C5A3C" stroke-width="2"/>
-          <circle cx="90" cy="126" r="14" fill="#F4B28C" stroke="#8C5A3C" stroke-width="2"/>
-          <circle cx="58" cy="108" r="14" fill="#E8985E" opacity="0.85" stroke="#8C5A3C" stroke-width="2"/>
-          <circle cx="58" cy="72" r="14" fill="#F4B28C" stroke="#8C5A3C" stroke-width="2"/>
-          <circle cx="90" cy="90" r="22" fill="#8C5A3C"/>
-          <circle cx="84" cy="86" r="3" fill="#FFFDF9"/>
-          <circle cx="97" cy="94" r="3" fill="#FFFDF9"/>
-        </svg>
-      `,
+      type: 'share',
+      badge: '飼主日常筆記｜純粹分享',
+      productName: '低挫折嗅聞互動練習',
       review:
-        '布料非常軟、完全不會磨傷鼻樑，底部有防滑點設計，老狗用鼻子推的時候墊子不會一直滑走！不同花瓣藏食深度不同，從入門到進階都能慢慢調整。',
-      productUrl: 'https://bits-things.minimifu.chatgpt.site/',
-      buttonText: '前往選物總店看看 ↗'
+        '只要晚飯後花 15 分鐘陪奶奶玩嗅聞遊戲，不僅大腦獲得溫和刺激，夜晚睡得更沉穩，焦慮嗚咽的次數也明顯減少。',
+      noteText: '本篇為日常照護方法分享，文內無特定販售商品。'
     }
   },
   {
     id: 'adult-dog-safe-chew-toys',
     title: '從成犬開始存老本：耐咬舒壓玩具怎麼挑才不傷牙？',
-    category: '成犬日常保養',
-    date: '2026.12.02',
-    readTime: '約 5 分鐘閱讀',
+    category: '飲食與日常保養',
+    date: '2026.11.30',
+    readTime: '約 4 分鐘閱讀',
+    isDealerPick: false,
     summary:
-      '很多狗狗到了老年才發現牙齒斷裂或嚴重磨損，往往跟成犬時期咬了過硬的骨頭與玩具大有關係！分享保護琺瑯質的「指甲測試法」與正確舒壓挑選技巧。',
+      '許多高齡犬到了老年才出現裂齒或牙齒磨損，往往與年輕時啃咬過硬骨頭、硬塑膠有關。分享保護琺瑯質的「指甲按壓測試法」與舒壓替代方案。',
     coverImageUrl: '',
-    coverSvg: `
-      <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="成犬快樂玩安全耐咬橡膠玩具插畫">
-        <rect width="480" height="270" fill="#FDF5EA"/>
-        <!-- 柔和背景圓 -->
-        <circle cx="240" cy="136" r="102" fill="#FBE8D3" opacity="0.7"/>
-        <!-- 開心坐著的成犬 -->
-        <path d="M150 220C152 174 176 144 206 144C236 144 256 174 256 220H150Z" fill="#F0C69B" stroke="#8C5A3C" stroke-width="2.6" stroke-linejoin="round"/>
-        <circle cx="204" cy="112" r="38" fill="#F2C89E" stroke="#8C5A3C" stroke-width="2.6"/>
-        <!-- 精神的耳朵 -->
-        <path d="M174 88L164 56L190 76" fill="#D99B66" stroke="#8C5A3C" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M234 88L244 56L218 76" fill="#D99B66" stroke="#8C5A3C" stroke-width="2.5" stroke-linejoin="round"/>
-        <!-- 亮晶晶眼睛與吐舌開心笑 -->
-        <circle cx="190" cy="108" r="3.2" fill="#8C5A3C"/>
-        <circle cx="218" cy="108" r="3.2" fill="#8C5A3C"/>
-        <ellipse cx="204" cy="120" rx="5.5" ry="4" fill="#8C5A3C"/>
-        <path d="M192 128C198 134 210 134 216 128" stroke="#8C5A3C" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M199 131C199 140 209 140 209 131" fill="#F48E78" stroke="#8C5A3C" stroke-width="1.8"/>
-        <!-- 腳掌放在地面 -->
-        <ellipse cx="174" cy="220" rx="14" ry="8" fill="#FFFDF9" stroke="#8C5A3C" stroke-width="2.3"/>
-        <ellipse cx="232" cy="220" rx="14" ry="8" fill="#FFFDF9" stroke="#8C5A3C" stroke-width="2.3"/>
-        <!-- 可愛安全橡膠骨頭玩具 -->
-        <g transform="translate(274 176) rotate(-10)">
-          <path d="M14 14C8 7 0 11 2 19C-1 23 2 32 10 31C15 31 18 27 23 25H66C71 27 74 31 79 31C87 32 90 23 87 19C89 11 81 7 75 14C71 18 70 18 65 18H24C19 18 18 18 14 14Z" fill="#E8985E" stroke="#8C5A3C" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="44" cy="22" r="4" fill="#FFFDF9" opacity="0.65"/>
-        </g>
-        <!-- 閃亮牙齒護盾小圖示 -->
-        <g transform="translate(328 66)">
-          <path d="M24 4L44 12V26C44 39 35 48 24 53C13 48 4 39 4 26V12L24 4Z" fill="#FFFDF9" stroke="#8C5A3C" stroke-width="2.3"/>
-          <path d="M15 27L21 33L34 20" stroke="#E8985E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </svg>
-    `,
+    placeholderLabel: 'PHOTO PLACEHOLDER · 耐咬玩具實拍預留框',
     content: `
       <p>
-        照顧老狗這幾年，我最常跟身邊剛養中壯年狗狗的朋友聊的一句話就是：「<strong>老年的口腔健康，真的是從成犬時期開始存老本的！</strong>」
+        照顧高齡犬的經驗讓我們深切體會：「老年的口腔健康，真的是從成犬時期開始存老本的。」以前總以為啃牛骨、鹿角最耐咬，但牙科獸醫常提醒，硬度超過犬齒承受極限的物品，很容易在不知不覺中造成臼齒裂齒。
       </p>
-      <p>
-        以前我們總覺得狗狗愛啃東西，買超硬的牛骨、鹿角或硬塑膠給牠慢慢啃最划算。但後來聽牙科獸醫解釋才知道，很多 8～10 歲狗狗後臼齒出現「裂齒」或琺瑯質磨平，元凶往往就是咬了硬度超過牙齒承受範圍的東西。
-      </p>
-
-      <h3>超好用的「指甲按壓測試法」</h3>
-      <p>
-        挑選耐咬玩具時，不需要背誦複雜的材質名詞，記住獸醫教的兩個黃金判斷標準就好：
-      </p>
-
       <div class="article-tip-box">
-        <p class="article-tip-title">🦷 挑選不傷牙玩具的 2 個安全測試</p>
+        <p class="article-tip-title">不傷牙玩具的 2 個快速測試</p>
         <ul class="article-tip-list">
-          <li><strong>指甲按壓測試：</strong>用大拇指指甲用力按壓玩具表面，如果完全按不出任何一點壓痕（像石頭或鹿角），代表對犬齒來說太硬了。</li>
-          <li><strong>膝蓋輕敲測試：</strong>拿起來輕輕敲一下自己的膝蓋，如果覺得會痛，就不要給狗狗用力啃咬！</li>
-          <li><strong>尺寸大於口腔寬度：</strong>避免過小造成誤吞，挑選有凹凸紋路或可塞入泥狀零食的天然橡膠最理想。</li>
+          <li><strong>指甲按壓測試：</strong>用大拇指指甲用力按壓表面，若完全無法壓出些微痕跡，對牙齒而言就太硬了。</li>
+          <li><strong>膝蓋輕敲測試：</strong>輕敲自己的膝蓋骨，若會感到疼痛，就不建議讓狗狗用力啃咬。</li>
         </ul>
       </div>
-
-      <h3>用「舔食＋溫和咀嚼」取代硬碰硬</h3>
       <p>
-        成犬需要透過啃咬來釋放壓力，換成<strong>「食品級天然彈性橡膠」</strong>或可填充優格、南瓜泥的益智玩具，一樣能滿足咀嚼慾望，還能順便按摩牙齦、減少牙菌斑堆積。從現在開始挑對玩具，才能讓毛孩到 15 歲都還有一口好牙，開心地享用最愛的肉肉！
+        像 4 歲正值精力旺盛的羋芙，我們會改以有彈性的食品級天然橡膠或可填充泥狀食物的益智玩具，用「舔食＋溫和咀嚼」取代硬碰硬，才能把一口好牙健康地留到老年。
       </p>
     `,
     recommendation: {
-      productName: '食品級天然橡膠潔牙舒壓骨（Q彈不傷齒／可塞零食設計）',
-      productImageUrl: '',
-      productSvg: `
-        <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="18" y="24" width="144" height="132" rx="22" fill="#FFF7EC" stroke="#8C5A3C" stroke-width="2.5"/>
-          <g transform="translate(36 66) rotate(-8)">
-            <path d="M16 14C9 6 0 11 2 20C-1 25 2 35 12 34C18 34 22 29 27 27H77C82 29 86 34 92 34C102 35 105 25 102 20C104 11 95 6 88 14C83 19 82 19 76 19H28C22 19 21 19 16 14Z" fill="#E8985E" stroke="#8C5A3C" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M40 20V26M52 20V26M64 20V26" stroke="#FFFDF9" stroke-width="2.2" stroke-linecap="round"/>
-          </g>
-          <path d="M128 46L131 53L138 56L131 59L128 66L125 59L118 56L125 53L128 46Z" fill="#E8985E"/>
-        </svg>
-      `,
+      type: 'share',
+      badge: '飼主日常筆記｜純粹分享',
+      productName: '護齒挑選標準：彈性優於過硬',
       review:
-        '用指甲按壓會有微彈回饋感，不怕把牙齒咬裂，但又有足夠韌性可以讓成犬啃得很過癮！中間凹槽我都拿來抹一點點無糖花生醬或南瓜泥，狗狗每次都可以專心舔啃 20 分鐘。',
+        '從 4 歲成犬階段就建立正確的啃咬習慣，未來邁入高齡才不必面對拔牙或進食疼痛的困擾。',
+      noteText: '本篇為成犬口腔保養觀念分享，無販售特定玩具商品。'
+    }
+  },
+
+  /* ==================== 新增 11 篇照護專欄（保留圖片預留框） ==================== */
+  {
+    id: 'pawzler-nosework-puzzle',
+    title: '【益智嗅聞】不只是消耗體力！從 4 歲成犬到 16 歲老犬的嗅聞玩具優勢（PAWZLER 益智拼圖實測）',
+    category: '嗅聞與防失智',
+    date: '2026.12.01',
+    readTime: '約 4 分鐘閱讀',
+    isDealerPick: false,
+    summary:
+      '模組化益智拼圖如何同時滿足 4 歲羋芙的狩獵本能，又成為 16 歲 Mini 奶奶每天最溫柔的防失智大腦互動？雙犬實測 PAWZLER 的優點解析。',
+    coverImageUrl: '',
+    placeholderLabel: 'PHOTO PLACEHOLDER · PAWZLER 雙犬實測預留框',
+    content: `
+      <h3>核心優點</h3>
+      <div class="article-tip-box">
+        <ul class="article-tip-list">
+          <li>活化大腦神經迴路，延緩高齡犬認知功能退化。</li>
+          <li>提供精神專注出口，有效舒緩分離焦慮與無聊情緒。</li>
+          <li>安全、低衝擊的室內運動，下雨天或不適合久走時也能放電。</li>
+        </ul>
+      </div>
+
+      <h3>雙犬實測心得：4 歲羋芙 × 16 歲 Mini 奶奶</h3>
+      <p>
+        對於精力旺盛的 4 歲羋芙來說，PAWZLER 這類模組化嗅聞拼圖是下雨天消耗精力的神隊友，透過撥動與推開機關獲得零食，能滿足牠的狩獵本能並穩定情緒；而對 16 歲的 Mini 奶奶而言，老犬雖然體力大不如前，但嗅覺依然敏銳。
+      </p>
+      <p>
+        不需要劇烈跑跳，只要趴在墊子上動動鼻子與前腳，就能刺激大腦迴路，是我們每天陪伴奶奶預防失智最溫柔的互動時光。
+      </p>
+    `,
+    recommendation: {
+      type: 'share',
+      badge: '好物推薦參考｜純粹分享',
+      productName: 'PAWZLER 模組化益智拼圖玩具',
+      review:
+        '可自由組合不同難度機關，能依照 4 歲成犬與 16 歲高齡犬的能力隨時調整關卡配置，不會讓老犬感到挫敗。',
+      noteText: '好物推薦參考 PAWZLER 益智玩具，純粹好物分享（本館無販售）。'
+    }
+  },
+  {
+    id: 'pet-massage-rehab',
+    title: '【老犬照護】用雙手傾聽身體的聲音：定期寵物按摩與復健的溫柔力量',
+    category: '關節復健與運動',
+    date: '2026.12.01',
+    readTime: '約 4 分鐘閱讀',
+    isDealerPick: false,
+    summary:
+      '臘腸犬因身形較長，脊椎與四肢保養是一輩子的課題。分享帶 4 歲羋芙與 16 歲 Mini 奶奶定期進行專業寵物按摩與體態照護的改變。',
+    coverImageUrl: '',
+    placeholderLabel: 'PHOTO PLACEHOLDER · 按摩與復健照護預留框',
+    content: `
+      <h3>核心優點</h3>
+      <div class="article-tip-box">
+        <ul class="article-tip-list">
+          <li>深層放鬆因長期跑跳或老齡代償而緊繃的肌群。</li>
+          <li>促進末梢血液循環，舒緩手腳冰冷與關節僵硬。</li>
+          <li>減輕脊椎與四肢關節的代償壓力，維持活動舒適度。</li>
+          <li>透過觸診與觀察，及早察覺身體肌肉或關節的微小異狀。</li>
+        </ul>
+      </div>
+
+      <h3>雙犬實測心得：4 歲羋芙 × 16 歲 Mini 奶奶</h3>
+      <p>
+        臘腸犬因為身形長，脊椎與四肢關節的保養是一輩子的功課。我們定期帶兩姊妹前往專業的寵物按摩與體態工作室（如 IG：<strong>@little_tail_2024 小尾巴</strong>）。
+      </p>
+      <p>
+        4 歲的羋芙透過定期深層肌肉放鬆，釋放平時跑跳累積的緊繃；16 歲的 Mini 奶奶則仰賴老師輕柔的復健按摩，舒緩高齡關節僵硬與肌力流失的不適。每次按完回家，都能看到奶奶睡得特別沉穩安詳。
+      </p>
+    `,
+    recommendation: {
+      type: 'share',
+      badge: '專業照護紀錄｜純粹分享',
+      productName: '寵物按摩與體態工作室｜IG：@little_tail_2024 小尾巴',
+      review:
+        '定期讓專業老師評估肌肉張力與關節活動度，再搭配居家的日常輕柔撫觸，對長身形臘腸犬的老年生活品質幫助非常大。',
+      noteText: '純粹實際體驗心得分享，可於 Instagram 搜尋 @little_tail_2024 了解。'
+    }
+  },
+  {
+    id: 'dog-swimming-hydrotherapy',
+    title: '【低衝擊運動】在水裡找回輕盈的步伐：狗狗游泳與水療的五大優勢',
+    category: '關節復健與運動',
+    date: '2026.12.01',
+    readTime: '約 4 分鐘閱讀',
+    isDealerPick: false,
+    summary:
+      '陸地跑跳對臘腸犬腰椎負擔不小，游泳與溫水療卻能利用浮力與水阻，讓 4 歲羋芙鍛鍊核心、讓 16 歲 Mini 奶奶在無重力下維持後腿肌力。',
+    coverImageUrl: '',
+    placeholderLabel: 'PHOTO PLACEHOLDER · 溫水游泳與水療預留框',
+    content: `
+      <h3>核心優點</h3>
+      <div class="article-tip-box">
+        <ul class="article-tip-list">
+          <li>水的浮力能大幅減輕關節與脊椎負重，避免地面撞擊傷害。</li>
+          <li>水的阻力能溫和而均勻地訓練背部與核心肌群。</li>
+          <li>提升心肺耐力與基礎代謝率，維持理想體態。</li>
+          <li>幫助術後恢復期或關節退化的高齡犬維持行動力與肌肉量。</li>
+          <li>溫水環境有助於放鬆緊繃筋骨，減少運動後痠痛。</li>
+        </ul>
+      </div>
+
+      <h3>雙犬實測心得：4 歲羋芙 × 16 歲 Mini 奶奶</h3>
+      <p>
+        陸地上的跑跳對臘腸犬的腰椎其實是不小的負擔，因此「游泳」是我們非常推崇的運動。4 歲的羋芙在水中能盡情伸展四肢，安全地鍛鍊背部與核心肌肉。
+      </p>
+      <p>
+        對關節退化的 16 歲 Mini 奶奶來說，溫水游泳更是難得的「無重力時刻」，在水的支撐下，奶奶能不費力地擺動後腿，維持肌肉量卻不傷關節。
+      </p>
+    `,
+    recommendation: {
+      type: 'share',
+      badge: '低衝擊運動筆記｜純粹分享',
+      productName: '高齡犬水療提醒：穿戴救生衣與全程陪伴',
+      review:
+        '建議高齡犬下水務必選擇水溫適中的室內溫水池，並穿戴合身支撐性佳的寵物救生衣、控制單次下水時間，結束後徹底吹乾並做好保暖。',
+      noteText: '本篇為運動與水療照護經驗分享，無特定商品銷售。'
+    }
+  },
+  {
+    id: 'dachshund-posture-care',
+    title: '【體態管理】預防勝於治療！臘腸犬的體態修飾與日常姿勢校正',
+    category: '關節復健與運動',
+    date: '2026.12.02',
+    readTime: '約 4 分鐘閱讀',
+    isDealerPick: false,
+    summary:
+      '年輕時地板打滑或不良姿勢常埋下骨盆歪斜與重心前傾的隱憂。分享從 4 歲羋芙建立正確發力習慣，到 16 歲奶奶的溫和步態引導。',
+    coverImageUrl: '',
+    placeholderLabel: 'PHOTO PLACEHOLDER · 體態與姿勢校正預留框',
+    content: `
+      <h3>核心優點</h3>
+      <div class="article-tip-box">
+        <ul class="article-tip-list">
+          <li>改善走路外八、內八或習慣性重心偏移。</li>
+          <li>減少單側關節過度磨損與代償性緊繃。</li>
+          <li>強化深層核心穩定度，保護長形脊椎。</li>
+          <li>延長毛孩自主行走的年限，維持老年生活尊嚴。</li>
+        </ul>
+      </div>
+
+      <h3>雙犬實測心得：4 歲羋芙 × 16 歲 Mini 奶奶</h3>
+      <p>
+        很多毛孩在年輕時因為地板滑或習慣不良，會出現重心前傾或骨盆歪斜的狀況。我們在專業工作室（<strong>@little_tail_2024</strong>）學到很多日常姿勢校正的觀念：
+      </p>
+      <p>
+        從 4 歲羋芙就開始建立正確的站姿與核心發力習慣，預防未來椎間盤問題；而 16 歲的 Mini 奶奶則透過溫和的被動伸展與輔助引導，讓步態更穩健，減少因姿勢代償引發的痠痛。
+      </p>
+    `,
+    recommendation: {
+      type: 'share',
+      badge: '體態照護筆記｜純粹分享',
+      productName: '日常觀察重點：站姿四腳平均受力',
+      review:
+        '平時可以從正後方與側面觀察狗狗站立時的重心是否對稱，結合防滑地板環境與專業評估（@little_tail_2024），及早微調效果最好。',
+      noteText: '本篇為體態管理觀念分享，無特定販售商品。'
+    }
+  },
+  {
+    id: 'idog-icat-unage-wear',
+    title: '【機能穿搭】給毛孩的第二層溫暖防護：日本 iDog & iCat 循環衣實穿心得',
+    category: '居家防滑與保暖',
+    date: '2026.12.02',
+    readTime: '約 4 分鐘閱讀',
+    isDealerPick: false,
+    summary:
+      '不喜歡厚重冬衣束縛臘腸犬的關節活動？分享日本 iDog & iCat（UNAGE 系列）輕薄機能循環衣在冷氣房與換季時的實穿溫度感。',
+    coverImageUrl: '',
+    placeholderLabel: 'PHOTO PLACEHOLDER · iDog & iCat 循環衣預留框',
+    content: `
+      <h3>核心優點</h3>
+      <div class="article-tip-box">
+        <ul class="article-tip-list">
+          <li>採用遠紅外線／特殊機能纖維蓄熱保暖。</li>
+          <li>輕柔貼身包覆軀幹，協助維持末梢與核心循環。</li>
+          <li>布料輕盈富彈性，不限制臘腸犬肩頸與前肢活動。</li>
+          <li>適合室內冷氣房、換季早晚溫差與外出穿搭穩定體溫。</li>
+        </ul>
+      </div>
+
+      <h3>雙犬實測心得：4 歲羋芙 × 16 歲 Mini 奶奶</h3>
+      <p>
+        日本品牌 iDog &amp; iCat 的循環衣（如 UNAGE 系列機能衣）是我們換季與冷氣房的必備單品。它不像厚重冬衣會限制臘腸犬的活動，輕薄貼身的剪裁能溫和包覆 16 歲 Mini 奶奶的腰背與關節，幫助維持體溫與血液循環，減少清晨起床時的僵硬感。
+      </p>
+      <p>
+        而 4 歲的羋芙在秋冬外出散步時穿著，也能有效保暖並保護貼近地面的腹部不著涼。
+      </p>
+    `,
+    recommendation: {
+      type: 'share',
+      badge: '實穿分享｜純粹推薦',
+      productName: '日本 iDog & iCat（UNAGE 系列機能循環衣）',
+      review:
+        '長身臘腸專用版型（DS / DM / DL 等尺碼）非常合身不卡胯下，布料柔軟耐洗，對不愛穿厚衣服的高齡犬接受度極高。',
+      noteText: '純粹自家實穿心得分享，本館目前無販售此服飾商品。'
+    }
+  },
+  {
+    id: 'cirius-pet-heating-pad',
+    title: '【居家保暖】遠紅外線深層呵護：韓國 Cirius Pet 寵物電熱毯照護實錄（經銷嚴選）',
+    category: '居家防滑與保暖',
+    date: '2026.12.02',
+    readTime: '約 4 分鐘閱讀',
+    isDealerPick: true,
+    summary:
+      'Mini 奶奶每天離不開的專屬保養床！深入分享韓國專利遠紅外線溫熱技術、精準控溫不燙傷與可水洗設計如何成為我們決定正式取得授權經銷的理由。',
+    coverImageUrl: '',
+    placeholderLabel: 'PHOTO PLACEHOLDER · Cirius Pet 照護實錄預留框',
+    content: `
+      <h3>核心優點</h3>
+      <div class="article-tip-box">
+        <ul class="article-tip-list">
+          <li>韓國專利遠紅外線溫熱技術，溫和滲透不燥熱。</li>
+          <li>精準控溫設計，避免過高溫度造成低溫燙傷。</li>
+          <li>柔軟親膚表布且可水洗，日常清潔整理毫不費力。</li>
+          <li>低電磁波安全結構，適合長時段陪伴熟睡。</li>
+        </ul>
+      </div>
+
+      <h3>雙犬實測心得：4 歲羋芙 × 16 歲 Mini 奶奶</h3>
+      <p>
+        16 歲的 Mini 奶奶體溫調節能力變差，一到秋冬或冷氣房就容易手腳冰冷、關節痠痛。韓國 Cirius Pet 電熱毯是奶奶每天離不開的「專屬保養床」，它散發的溫熱感能深層舒緩老犬緊繃的腰背，連 4 歲的羋芙也常常跑去跟姊姊擠在一起取暖。
+      </p>
+      <p>
+        因為自己家兩寶用得太有感，我們也正式取得<strong>台灣總代理授權經銷</strong>，希望能把這份安心的溫暖分享給更多毛孩家庭。
+      </p>
+    `,
+    recommendation: {
+      type: 'dealer',
+      badge: '台灣總代理授權經銷｜經銷嚴選',
+      productName: '韓國 Cirius Pet 遠紅外線寵物電熱毯',
+      productImageUrl: '',
+      review:
+        '親膚柔軟、溫控穩定、低電磁波且可水洗，連挑剔睡眠環境的 16 歲 Mini 奶奶都會主動走上去窩著熟睡，冬天與冷氣房必備。',
       productUrl: 'https://bits-things.minimifu.chatgpt.site/',
       buttonText: '前往選物總店看看 ↗'
+    }
+  },
+  {
+    id: 'loobani-paw-pads',
+    title: '【居家防滑】守住老狗最後一道防線：LOOBANI 八爪防滑腳貼使用指南（經銷嚴選）',
+    category: '居家防滑與保暖',
+    date: '2026.12.02',
+    readTime: '約 4 分鐘閱讀',
+    isDealerPick: true,
+    summary:
+      '磁磚與木地板是長輩犬的隱形殺手。實測 LOOBANI 八爪防滑腳貼如何讓 16 歲 Mini 奶奶起身踏實、讓 4 歲羋芙居家急轉彎更安全。',
+    coverImageUrl: '',
+    placeholderLabel: 'PHOTO PLACEHOLDER · LOOBANI 八爪腳貼預留框',
+    content: `
+      <h3>核心優點</h3>
+      <div class="article-tip-box">
+        <ul class="article-tip-list">
+          <li>高密度矽膠止滑顆粒，提供磁磚與木地板強勁抓地力。</li>
+          <li>透氣薄型設計不悶熱，不影響腳掌散熱與地面觸覺。</li>
+          <li>八爪剪裁能更服貼各犬種肉墊弧度，不易翹邊。</li>
+        </ul>
+      </div>
+
+      <h3>雙犬實測心得：4 歲羋芙 × 16 歲 Mini 奶奶</h3>
+      <p>
+        磁磚與木地板是長輩犬的隱形殺手，滑倒一次就可能造成不可逆的傷害。我們幫 16 歲的 Mini 奶奶貼上 LOOBANI 防滑腳貼後，明顯感受到她站立與起身時腳步踏實許多，不再因為打滑而害怕走路。
+      </p>
+      <p>
+        連活潑的 4 歲羋芙在家衝刺急轉彎時，抓地力也大幅提升。這款高 CP 值的居家防滑神器我們同樣提供經銷優惠，推薦給所有重視居家安全的飼主。
+      </p>
+    `,
+    recommendation: {
+      type: 'dealer',
+      badge: '本館經銷優惠｜經銷嚴選',
+      productName: 'LOOBANI 八爪防滑腳貼',
+      productImageUrl: '',
+      review:
+        '八爪造型可以完美包覆主要掌墊與趾墊，不易因走路摩擦整片捲起；對於剛開始練習腳底防滑的老犬適應非常快速。',
+      productUrl: 'https://bits-things.minimifu.chatgpt.site/',
+      buttonText: '前往選物總店看看 ↗'
+    }
+  },
+  {
+    id: 'pehom-slow-feeder-bowl',
+    title: '【慢食美學】告別狼吞虎嚥與脹氣危機：PEHOM 慢食陶瓷碗使用評價（經銷嚴選）',
+    category: '飲食與日常保養',
+    date: '2026.12.03',
+    readTime: '約 4 分鐘閱讀',
+    isDealerPick: true,
+    summary:
+      '讓 4 歲羋芙從 30 秒掃光飼料延長到 5 分鐘慢食，也讓 16 歲 Mini 奶奶安穩舔食鮮食不滑動！高顏值與重磅衛生兼備的 PEHOM 陶瓷碗實測。',
+    coverImageUrl: '',
+    placeholderLabel: 'PHOTO PLACEHOLDER · PEHOM 慢食陶瓷碗預留框',
+    content: `
+      <h3>核心優點</h3>
+      <div class="article-tip-box">
+        <ul class="article-tip-list">
+          <li>高溫燒製重磅陶瓷，穩重不易被推翻或滑動。</li>
+          <li>緻密釉面光滑不卡油垢，遠離細菌滋生與黑下巴困擾。</li>
+          <li>科學化緩食阻隔凸起設計，自然延長進食時間、減少脹氣與嘔吐。</li>
+          <li>溫潤日系質感外型，輕鬆融入居家餐桌美學。</li>
+        </ul>
+      </div>
+
+      <h3>雙犬實測心得：4 歲羋芙 × 16 歲 Mini 奶奶</h3>
+      <p>
+        4 歲的羋芙以前吃飯像吸塵器，不到 30 秒就掃光，常導致打嗝甚至吐出未消化的飼料；換了 PEHOM 慢食陶瓷碗後，進食時間拉長到 5 分鐘以上，消化順暢許多。
+      </p>
+      <p>
+        而 16 歲的 Mini 奶奶搭配鮮食與肉泥使用，陶瓷材質好清洗、不滋生細菌，穩重的碗身不會在舔食時到處滑動，是兼具美感與實用性的餐具（本館亦有經銷服務）。
+      </p>
+    `,
+    recommendation: {
+      type: 'dealer',
+      badge: '本館經銷選品｜經銷嚴選',
+      productName: 'PEHOM 慢食陶瓷碗',
+      productImageUrl: '',
+      review:
+        '有別於一般塑膠慢食碗容易產生咬痕刮傷與殘留油脂，重磅陶瓷一沖即淨，份量感十足，舔食鮮食或吃乾糧都非常穩定。',
+      productUrl: 'https://bits-things.minimifu.chatgpt.site/',
+      buttonText: '前往選物總店看看 ↗'
+    }
+  },
+  {
+    id: 'ideal-water-bowl-guide',
+    title: '【飲水照護】讓毛孩愛上喝水的秘密：高齡犬與成犬的理想水碗挑選指南',
+    category: '飲食與日常保養',
+    date: '2026.12.03',
+    readTime: '約 4 分鐘閱讀',
+    isDealerPick: false,
+    summary:
+      '對 16 歲高齡犬來說，每天攝取足夠水分對腎臟與代謝至關重要。整理我們挑選理想水碗時最在意的高度、口徑與穩定度標準。',
+    coverImageUrl: '',
+    placeholderLabel: 'PHOTO PLACEHOLDER · 理想水碗測試預留框',
+    content: `
+      <h3>核心優點</h3>
+      <div class="article-tip-box">
+        <ul class="article-tip-list">
+          <li>適當飲水高度能減輕高齡犬頸椎、氣管與前肢關節壓力。</li>
+          <li>大口徑與穩固防滑底座，不容易在走動或喝水時打翻。</li>
+          <li>安全無毒且表面不易卡生物膜（黏液）的材質，清潔更安心。</li>
+          <li>提升日常主動喝水意願，協助維持腎臟與泌尿道健康。</li>
+        </ul>
+      </div>
+
+      <h3>雙犬實測心得：4 歲羋芙 × 16 歲 Mini 奶奶</h3>
+      <p>
+        隨著 Mini 奶奶邁入 16 歲高齡，每天攝取足夠的水分對腎臟與代謝至關重要。我們在挑選水碗時，特別注重「高度」與「穩定度」，避免老犬低頭喝水時壓迫頸椎與氣管，同時確保 4 歲羋芙喝水時不會輕易撞翻。
+      </p>
+      <p>
+        我們目前也正在為大家嚴選測試最理想的款式，敬請期待後續上架推薦。
+      </p>
+    `,
+    recommendation: {
+      type: 'pending',
+      badge: '選品測試中｜敬請期待',
+      productName: '理想高齡犬友善水碗（嚴選測試中）',
+      review:
+        '我們堅持自己與兩寶長期實測滿意後才上架推薦，待找到最兼顧高度、清潔度與穩固度的水碗品牌後，將第一時間於此更新產品連結。',
+      // 待未來找到合適水碗品牌後，填入 productUrl 並將上方 type 改為 'dealer' 即可顯示按鈕
+      productUrl: ''
+    }
+  },
+  {
+    id: 'biotac-ar78-hyaluronic',
+    title: '【關節潤滑】為退化關節注入關鍵保養：韓國 Signatureby BiotaC AR-78 狗狗玻尿酸保養液心得',
+    category: '關節復健與運動',
+    date: '2026.12.03',
+    readTime: '約 4 分鐘閱讀',
+    isDealerPick: false,
+    summary:
+      '高齡犬關節液隨年紀流失、走路偶爾卡卡時，液態口服玻尿酸如何方便混入主食輕鬆完食？分享 Mini 奶奶日常補充 BiotaC AR-78 的真實記錄。',
+    coverImageUrl: '',
+    placeholderLabel: 'PHOTO PLACEHOLDER · AR-78 玻尿酸保養預留框',
+    content: `
+      <h3>核心優點</h3>
+      <div class="article-tip-box">
+        <ul class="article-tip-list">
+          <li>採用美國專利口服玻尿酸，分子設計有利日常吸收。</li>
+          <li>液態滴劑適口性佳，免去強迫吞嚥藥丸的壓力。</li>
+          <li>針對高齡關節軟骨潤滑與日常不適舒緩提供營養支持。</li>
+          <li>可直接混入鮮食、罐頭或乾糧中，餵食極為便利。</li>
+        </ul>
+      </div>
+
+      <h3>雙犬實測心得：16 歲 Mini 奶奶長期保養紀錄</h3>
+      <p>
+        16 歲的 Mini 奶奶關節液早已隨著年紀流失，走路偶爾會卡卡的。我們在日常保養中加入了韓國 Signatureby BiotaC AR-78 玻尿酸保養液，液態劑型直接滴在奶奶的餐食裡就能輕鬆完食，不用像餵藥丸一樣大費周章。
+      </p>
+      <p>
+        持續補充下來，感覺奶奶在起身與散步時的順暢度維持得很不錯。
+      </p>
+    `,
+    recommendation: {
+      type: 'share',
+      badge: '自家保養心得｜純粹分享',
+      productName: '韓國 Signatureby BiotaC AR-78 狗狗玻尿酸保養液',
+      review:
+        '對挑食或吞嚥錠劑較吃力的高齡小型犬來說，滴入食物即可完食的液態設計非常友善，能把每天的關節保養變成毫無壓力的日常習慣。',
+      noteText: '純屬自家毛孩日常保養心得分享，無販售此商品，有興趣的毛爸媽可自行搜尋「毛樂主意」了解。'
+    }
+  },
+  {
+    id: 'antinol-joint-care',
+    title: '【頂級脂肪酸】陪伴 16 歲奶奶走得更穩更遠：紐西蘭 Antinol 安適得長期食用分享',
+    category: '關節復健與運動',
+    date: '2026.12.03',
+    readTime: '約 4 分鐘閱讀',
+    isDealerPick: false,
+    summary:
+      '談到 16 歲 Mini 奶奶的高齡關節保健固定班底，絕對少不了 100% 天然綠唇貝萃取脂肪酸 Antinol 安適得！小膠囊餵食技巧與長期觀察分享。',
+    coverImageUrl: '',
+    placeholderLabel: 'PHOTO PLACEHOLDER · Antinol 安適得預留框',
+    content: `
+      <h3>核心優點</h3>
+      <div class="article-tip-box">
+        <ul class="article-tip-list">
+          <li>100% 天然紐西蘭綠唇貝萃取脂肪酸（EAB-277），成分純淨無負擔。</li>
+          <li>超小顆軟膠囊設計對小型犬友善，亦可剪開擠出混入食物。</li>
+          <li>涵蓋關節靈活、心血管與皮膚毛髮的全方位高齡營養保養。</li>
+        </ul>
+      </div>
+
+      <h3>雙犬實測心得：16 歲 Mini 奶奶長期固定班底</h3>
+      <p>
+        說到高齡犬的關節保健，紐西蘭安適得（Antinol）是我們家 16 歲 Mini 奶奶的長期固定班底。它的膠囊非常小顆，對小型臘腸犬非常友善，有時候奶奶胃口比較挑，我們會直接把膠囊剪開擠在肉泥裡，適口性極佳。
+      </p>
+      <p>
+        長期吃下來，即使已經 16 歲高齡，奶奶每天依然保有散步與討吃的好精神，是我們非常信賴的高齡犬日常營養後盾。
+      </p>
+    `,
+    recommendation: {
+      type: 'share',
+      badge: '自家餵食心得｜純粹分享',
+      productName: '紐西蘭 Antinol 安適得（EAB-277 綠唇貝萃取）',
+      review:
+        '迷你膠囊好餵食，剪開擠入肉泥也接受度很高，是我們陪伴 16 歲奶奶維持每日散步意願的重要營養支持。',
+      noteText: '純屬自家真實餵食心得分享，建議可至官方通路「毛毛動動」或特約動物醫院洽詢購買。'
     }
   }
 ];

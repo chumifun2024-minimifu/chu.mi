@@ -7,7 +7,7 @@
   const gridEl = document.getElementById('articles-grid');
   const countPillEl = document.getElementById('articles-count-pill');
   const navPills = document.querySelectorAll('.nav-pill');
-  const filterStickers = document.querySelectorAll('.filter-sticker');
+  const filterTabs = document.querySelectorAll('.filter-tab');
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mainNav = document.getElementById('main-nav');
 
@@ -28,18 +28,94 @@
     return div.innerHTML;
   }
 
+  function renderPhotoPlaceholder(label, hint) {
+    return `
+      <div class="photo-placeholder-box">
+        <div class="photo-placeholder-inner">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#7A543E" stroke-width="1.4"/>
+            <circle cx="8.5" cy="10" r="1.5" stroke="#7A543E" stroke-width="1.3"/>
+            <path d="M5 17L10 12.5L13.5 15.5L16.5 13L19 16.5" stroke="#7A543E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="photo-placeholder-tag">${escapeHtml(label || 'PHOTO PLACEHOLDER')}</span>
+          <span class="photo-placeholder-hint">${escapeHtml(hint || '圖片預留框｜後續可於 articles.js 補上實拍圖')}</span>
+        </div>
+      </div>
+    `;
+  }
+
   function renderCoverVisual(article) {
     if (article.coverImageUrl && article.coverImageUrl.trim() !== '') {
       return `<img src="${escapeHtml(article.coverImageUrl)}" alt="${escapeHtml(article.title)}" loading="lazy">`;
     }
-    return article.coverSvg || '';
+    return renderPhotoPlaceholder(
+      article.placeholderLabel || 'PHOTO PLACEHOLDER',
+      '圖片預留框｜後續可於 articles.js 填入照片路徑'
+    );
   }
 
   function renderProductVisual(rec, altTitle) {
     if (rec.productImageUrl && rec.productImageUrl.trim() !== '') {
       return `<img src="${escapeHtml(rec.productImageUrl)}" alt="${escapeHtml(altTitle)}" loading="lazy">`;
     }
-    return rec.productSvg || '';
+    return renderPhotoPlaceholder('PRODUCT PHOTO', '商品實拍預留框');
+  }
+
+  function renderRecommendationBox(rec) {
+    if (!rec) return '';
+
+    const recType = rec.type || (rec.productUrl ? 'dealer' : 'share');
+
+    if (recType === 'dealer') {
+      const productUrl = rec.productUrl || 'https://bits-things.minimifu.chatgpt.site/';
+      const buttonText = rec.buttonText || '前往選物總店看看 ↗';
+      return `
+        <aside class="recommendation-box" aria-label="選物推薦">
+          <span class="rec-badge">${escapeHtml(rec.badge || '經銷嚴選｜飼主好物推薦')}</span>
+          <div class="rec-grid">
+            <div class="rec-image-wrap">
+              ${renderProductVisual(rec, rec.productName || '推薦好物')}
+            </div>
+            <div class="rec-details">
+              <h3 class="rec-product-name">${escapeHtml(rec.productName || '')}</h3>
+              <span class="rec-review-label">雙犬實測心得</span>
+              <p class="rec-review-text">${escapeHtml(rec.review || '')}</p>
+              <a href="${escapeHtml(productUrl)}" target="_blank" rel="noopener noreferrer" class="rec-cta-btn">
+                ${escapeHtml(buttonText)}
+              </a>
+            </div>
+          </div>
+        </aside>
+      `;
+    }
+
+    if (recType === 'pending') {
+      return `
+        <aside class="recommendation-box recommendation-box--note" aria-label="選品測試備註">
+          <span class="rec-badge">${escapeHtml(rec.badge || '選品測試中｜敬請期待')}</span>
+          <div class="rec-grid rec-grid--full">
+            <div class="rec-details">
+              <h3 class="rec-product-name">${escapeHtml(rec.productName || '')}</h3>
+              <p class="rec-review-text">${escapeHtml(rec.review || '')}</p>
+              <span class="rec-pending-note">選品嚴選測試中，敬請期待後續上架推薦</span>
+            </div>
+          </div>
+        </aside>
+      `;
+    }
+
+    return `
+      <aside class="recommendation-box recommendation-box--note" aria-label="飼主實測分享備註">
+        <span class="rec-badge">${escapeHtml(rec.badge || '純粹分享｜無販售')}</span>
+        <div class="rec-grid rec-grid--full">
+          <div class="rec-details">
+            <h3 class="rec-product-name">${escapeHtml(rec.productName || '')}</h3>
+            <p class="rec-review-text">${escapeHtml(rec.review || '')}</p>
+            ${rec.noteText ? `<span class="rec-pending-note">${escapeHtml(rec.noteText)}</span>` : ''}
+          </div>
+        </div>
+      </aside>
+    `;
   }
 
   function getFilteredArticles() {
@@ -53,7 +129,7 @@
     navPills.forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.category === category);
     });
-    filterStickers.forEach((btn) => {
+    filterTabs.forEach((btn) => {
       const isMatch = btn.dataset.category === category;
       btn.classList.toggle('active', isMatch);
       btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
@@ -64,7 +140,7 @@
     const filtered = getFilteredArticles();
 
     if (countPillEl) {
-      const label = activeCategory === 'all' ? '全部日記' : activeCategory;
+      const label = activeCategory === 'all' ? '全部專欄' : activeCategory;
       countPillEl.textContent = `${label} · 共 ${filtered.length} 篇`;
     }
 
@@ -72,8 +148,8 @@
 
     if (filtered.length === 0) {
       gridEl.innerHTML = `
-        <div class="article-card" style="grid-column: 1 / -1; text-align: center; cursor: default;">
-          <p style="margin: 12px 0; color: var(--ink-muted);">這個分類目前還沒有文章喔，先看看其他照護筆記吧 🐾</p>
+        <div class="article-card" style="grid-column: 1 / -1; text-align: center; cursor: default; padding: 36px;">
+          <p style="margin: 0; color: var(--ink-muted);">此分類目前尚無文章，歡迎瀏覽其他照護專欄。</p>
         </div>
       `;
       return;
@@ -86,18 +162,20 @@
         <div class="card-cover">
           ${renderCoverVisual(article)}
         </div>
-        <div class="card-meta">
-          <span class="card-category-sticker">
-            <span aria-hidden="true">🏷️</span>
-            ${escapeHtml(article.category)}
-          </span>
-          <time class="card-date" datetime="${escapeHtml(article.date.replace(/\./g, '-'))}">${escapeHtml(article.date)}</time>
-        </div>
-        <h3 class="card-title">${escapeHtml(article.title)}</h3>
-        <p class="card-summary">${escapeHtml(article.summary)}</p>
-        <div class="card-footer">
-          <span class="card-read-time">📖 ${escapeHtml(article.readTime)}</span>
-          <span class="card-read-btn">閱讀完整日記 →</span>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="card-badge-group">
+              <span class="card-category-tag">${escapeHtml(article.category)}</span>
+              ${article.isDealerPick ? '<span class="card-dealer-tag">經銷嚴選</span>' : ''}
+            </div>
+            <time class="card-date" datetime="${escapeHtml(article.date.replace(/\./g, '-'))}">${escapeHtml(article.date)}</time>
+          </div>
+          <h3 class="card-title">${escapeHtml(article.title)}</h3>
+          <p class="card-summary">${escapeHtml(article.summary)}</p>
+          <div class="card-footer">
+            <span class="card-read-time">${escapeHtml(article.readTime)}</span>
+            <span class="card-read-link">閱讀全文 →</span>
+          </div>
         </div>
       </article>
     `
@@ -116,15 +194,12 @@
     activeArticleId = article.id;
     lastFocusedEl = document.activeElement;
 
-    const rec = article.recommendation || {};
-    const productUrl = rec.productUrl || 'https://bits-things.minimifu.chatgpt.site/';
-    const buttonText = rec.buttonText || '前往選物總店看看 ↗';
-
     modalContentEl.innerHTML = `
       <div class="modal-article-meta">
-        <span class="card-category-sticker">🏷️ ${escapeHtml(article.category)}</span>
+        <span class="card-category-tag">${escapeHtml(article.category)}</span>
+        ${article.isDealerPick ? '<span class="card-dealer-tag">經銷嚴選</span>' : ''}
         <time class="card-date" datetime="${escapeHtml(article.date.replace(/\./g, '-'))}">${escapeHtml(article.date)}</time>
-        <span class="card-read-time">📖 ${escapeHtml(article.readTime)}</span>
+        <span class="card-read-time">${escapeHtml(article.readTime)}</span>
       </div>
 
       <h2 class="modal-article-title" id="modal-article-title">${escapeHtml(article.title)}</h2>
@@ -137,37 +212,14 @@
         ${article.content}
       </div>
 
-      <!-- 飼主私心好物推薦框 -->
-      <aside class="recommendation-box" aria-label="飼主私心好物推薦">
-        <span class="rec-badge">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 20C12 20 4 14.5 4 8.8C4 6 6.2 4 8.8 4C10.4 4 11.5 4.8 12 6C12.5 4.8 13.6 4 15.2 4C17.8 4 20 6 20 8.8C20 14.5 12 20 12 20Z" fill="#E8985E"/>
-          </svg>
-          飼主私心好物推薦框
-        </span>
-
-        <div class="rec-grid">
-          <div class="rec-image-wrap">
-            ${renderProductVisual(rec, rec.productName || '推薦好物')}
-          </div>
-
-          <div class="rec-details">
-            <h3 class="rec-product-name">${escapeHtml(rec.productName || '')}</h3>
-            <span class="rec-review-label">✍️ 我的真實使用心得</span>
-            <p class="rec-review-text">${escapeHtml(rec.review || '')}</p>
-            <a href="${escapeHtml(productUrl)}" target="_blank" rel="noopener noreferrer" class="rec-cta-btn">
-              ${escapeHtml(buttonText)}
-            </a>
-          </div>
-        </div>
-      </aside>
+      ${renderRecommendationBox(article.recommendation)}
 
       <div class="modal-nav-footer">
         <button type="button" class="modal-switch-btn" data-switch-id="${prevArticle ? escapeHtml(prevArticle.id) : ''}" ${prevArticle ? '' : 'disabled'}>
-          ← 上一篇日記
+          ← 上一篇${prevArticle ? `：${escapeHtml(prevArticle.title)}` : ''}
         </button>
         <button type="button" class="modal-switch-btn" data-switch-id="${nextArticle ? escapeHtml(nextArticle.id) : ''}" ${nextArticle ? '' : 'disabled'}>
-          下一篇日記 →
+          下一篇${nextArticle ? `：${escapeHtml(nextArticle.title)}` : ''} →
         </button>
       </div>
     `;
@@ -236,7 +288,7 @@
     });
   });
 
-  filterStickers.forEach((btn) => {
+  filterTabs.forEach((btn) => {
     btn.addEventListener('click', () => {
       handleCategorySelect(btn.dataset.category, false);
     });
