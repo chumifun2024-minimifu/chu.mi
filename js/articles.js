@@ -9,8 +9,8 @@
  *
  * 2. 更換「飼主私心好物推薦框」商品圖片與商品網址：
  *    - `productImageUrl`：填入商品照片路徑或網址即可取代手繪商品圖。
- *    - `productUrl`：目前預設為總店網址 'https://chatgpt.site'，
- *      日後可直接改成單一商品頁網址（例如 'https://chatgpt.site/products/paw-pad'）。
+ *    - `productUrl`：目前預設為總店網址 'https://bits-things.minimifu.chatgpt.site/'，
+ *      日後可直接改成單一商品頁網址（例如 'https://bits-things.minimifu.chatgpt.site/products/paw-pad'）。
  * ============================================================================
  */
 
@@ -106,7 +106,7 @@ window.DIARY_ARTICLES = [
       `,
       review:
         '我最在意撕下來會不會黏痛肉墊！這款背膠撕除時溫和不殘膠，矽膠顆粒抓地力很夠，貼在後腳肉墊上大約可撐 4～5 天。去醫院滑溜溜的地板也能走得很穩。',
-      productUrl: 'https://chatgpt.site',
+      productUrl: 'https://bits-things.minimifu.chatgpt.site/',
       buttonText: '前往選物總店看看 ↗'
     }
   },
@@ -194,7 +194,7 @@ window.DIARY_ARTICLES = [
       `,
       review:
         '這塊最棒的是有 6 段溫控跟 2/4/8 小時定時，外層絨毛套摸起來像雲朵一樣柔軟，內裡防水不怕老狗半夜漏尿。電線還有不鏽鋼防咬保護，睡過夜完全安心。',
-      productUrl: 'https://chatgpt.site',
+      productUrl: 'https://bits-things.minimifu.chatgpt.site/',
       buttonText: '前往選物總店看看 ↗'
     }
   },
@@ -283,7 +283,7 @@ window.DIARY_ARTICLES = [
       `,
       review:
         '布料非常軟、完全不會磨傷鼻樑，底部有防滑點設計，老狗用鼻子推的時候墊子不會一直滑走！不同花瓣藏食深度不同，從入門到進階都能慢慢調整。',
-      productUrl: 'https://chatgpt.site',
+      productUrl: 'https://bits-things.minimifu.chatgpt.site/',
       buttonText: '前往選物總店看看 ↗'
     }
   },
@@ -370,7 +370,7 @@ window.DIARY_ARTICLES = [
       `,
       review:
         '用指甲按壓會有微彈回饋感，不怕把牙齒咬裂，但又有足夠韌性可以讓成犬啃得很過癮！中間凹槽我都拿來抹一點點無糖花生醬或南瓜泥，狗狗每次都可以專心舔啃 20 分鐘。',
-      productUrl: 'https://chatgpt.site',
+      productUrl: 'https://bits-things.minimifu.chatgpt.site/',
       buttonText: '前往選物總店看看 ↗'
     }
   }

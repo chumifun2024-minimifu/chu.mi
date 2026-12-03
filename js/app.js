@@ -117,7 +117,7 @@
     lastFocusedEl = document.activeElement;
 
     const rec = article.recommendation || {};
-    const productUrl = rec.productUrl || 'https://chatgpt.site';
+    const productUrl = rec.productUrl || 'https://bits-things.minimifu.chatgpt.site/';
     const buttonText = rec.buttonText || '前往選物總店看看 ↗';
 
     modalContentEl.innerHTML = `
