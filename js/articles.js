@@ -318,39 +318,92 @@ window.DIARY_ARTICLES = [
     title: '【低衝擊運動】在水裡找回輕盈的步伐：狗狗游泳與水療的五大優勢',
     category: '關節復健與運動',
     date: '2026.12.01',
-    readTime: '約 4 分鐘閱讀',
+    readTime: '約 5 分鐘閱讀',
     isDealerPick: false,
     summary:
-      '陸地跑跳對臘腸犬腰椎負擔不小，游泳與溫水療卻能利用浮力與水阻，讓 4 歲羋芙鍛鍊核心、讓 16 歲 Mini 奶奶在無重力下維持後腿肌力。',
-    coverImageUrl: '',
-    placeholderLabel: 'PHOTO PLACEHOLDER · 溫水游泳與水療預留框',
+      '陸地跑跳對臘腸犬腰椎負擔不小，游泳卻能利用浮力與水阻，讓 4 歲羋芙在無重力下盡情放電、鍛鍊核心肌群，同時分享我們評估高齡犬是否適合下水的真實考量。',
+    coverImageUrl: 'images/swimming-1.jpg',
+    placeholderLabel: 'PHOTO PLACEHOLDER · 羋芙游泳放電實拍預留框',
     content: `
-      <h3>核心優點</h3>
+      <h3>為什麼臘腸犬特別適合游泳？</h3>
       <div class="article-tip-box">
         <ul class="article-tip-list">
           <li>水的浮力能大幅減輕關節與脊椎負重，避免地面撞擊傷害。</li>
           <li>水的阻力能溫和而均勻地訓練背部與核心肌群。</li>
           <li>提升心肺耐力與基礎代謝率，維持理想體態。</li>
-          <li>幫助術後恢復期或關節退化的高齡犬維持行動力與肌肉量。</li>
+          <li>水中的專注划水能消耗過剩精力，回家後情緒更穩定。</li>
           <li>溫水環境有助於放鬆緊繃筋骨，減少運動後痠痛。</li>
         </ul>
       </div>
 
-      <h3>雙犬實測心得：4 歲羋芙 × 16 歲 Mini 奶奶</h3>
+      <h3>4 歲羋芙實測心得：在水裡盡情放電、不傷腰椎的秘密武器</h3>
       <p>
-        陸地上的跑跳對臘腸犬的腰椎其實是不小的負擔，因此「游泳」是我們非常推崇的運動。4 歲的羋芙在水中能盡情伸展四肢，安全地鍛鍊背部與核心肌肉。
+        身為臘腸犬的家長，最擔心的永遠是牠們長長的脊椎和四肢關節。平時在陸地上追逐、急煞車，其實對腰椎都是不小的負擔，所以「游泳」一直是我們幫 4 歲妹妹「羋芙」安排的低衝擊運動首選。
       </p>
       <p>
-        對關節退化的 16 歲 Mini 奶奶來說，溫水游泳更是難得的「無重力時刻」，在水的支撐下，奶奶能不費力地擺動後腿，維持肌肉量卻不傷關節。
+        羋芙正值精力最旺盛的年紀，每次一進到泳池就像打開開關一樣，四隻小短腿在水裡拼命划水、追著最愛的發聲小玩具跑！因為有水的浮力把身體撐住，完全不用擔心像在陸地跑跳那樣衝擊到腰椎，就能幫她把背部與核心肌群練得結結實實。
       </p>
+
+      <div class="article-photo-box" style="margin: 20px 0; text-align: center;">
+        <img 
+          src="images/swimming-3.jpg" 
+          alt="穿著救生衣在泳池裡努力划水的 4 歲長毛臘腸羋芙" 
+          style="width: 100%; max-width: 360px; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
+        />
+        <p style="font-size: 0.9rem; color: #7A543E; margin-top: 8px;">穿上合身的救生衣，雙手輕輕托著腹部就能讓羋芙安心練習划水</p>
+      </div>
+
+      <div class="article-photo-box" style="margin: 20px 0; text-align: center;">
+        <img 
+          src="images/swimming-4.jpg" 
+          alt="專注游向鏡頭的長毛奶油臘腸羋芙" 
+          style="width: 100%; max-width: 360px; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
+        />
+        <p style="font-size: 0.9rem; color: #7A543E; margin-top: 8px;">耳朵隨水波飄起來的樣子超可愛，眼神超級專注！</p>
+      </div>
+
+      <h3>給多犬家庭的真心話：為什麼這次沒讓 16 歲 Mini 奶奶下水？</h3>
+      <p>
+        很多朋友會問：「那 16 歲的 Mini 奶奶有一起游嗎？」其實這次我們<strong>沒有讓奶奶參與游泳</strong>。因為奶奶年紀大了、視力也已經退化，對陌生水域容易感到緊張，體力負荷也跟年輕成犬完全不同。
+      </p>
+      <p>
+        照顧不同年齡層的毛孩，最重要的就是「量力而為、不勉強」。讓體力充沛的羋芙在泳池裡快樂放電、爸爸在水中全程面對面護著她游向玩具；而高齡的 Mini 奶奶則留在家裡吹冷氣睡午覺，平時改用更溫和的「專業寵物按摩」與「居家嗅聞遊戲」來保養，各自用最適合自己的步調保持健康！
+      </p>
+
+      <div class="article-photo-box" style="margin: 20px 0; text-align: center;">
+        <img 
+          src="images/swimming-6.jpg" 
+          alt="飼主在水中面對面護著羋芙游向漂浮玩具" 
+          style="width: 100%; max-width: 360px; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
+        />
+        <p style="font-size: 0.9rem; color: #7A543E; margin-top: 8px;">爸爸在水中面對面守護並丟玩具引導，羋芙游得超起勁</p>
+      </div>
+
+      <div class="article-photo-box" style="margin: 20px 0; text-align: center;">
+        <img 
+          src="images/swimming-5.jpg" 
+          alt="陽光灑在藍色泳池水面上的羋芙游泳照" 
+          style="width: 100%; max-width: 360px; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
+        />
+        <p style="font-size: 0.9rem; color: #7A543E; margin-top: 8px;">陽光灑在水面上閃閃發亮，從小開始建立核心肌力對臘腸犬超重要</p>
+      </div>
+
+      <div class="article-photo-box" style="margin: 20px 0; text-align: center;">
+        <img 
+          src="images/swimming-2.jpg" 
+          alt="穿著救生衣坐在紫色 SUP 立槳板上休息的羋芙" 
+          style="width: 100%; max-width: 360px; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
+        />
+        <p style="font-size: 0.9rem; color: #7A543E; margin-top: 8px;">游累了就上 SUP 板休息喘口氣，連最愛的小玩具也要一起帶上船！</p>
+      </div>
     `,
     recommendation: {
       type: 'share',
       badge: '低衝擊運動筆記｜純粹分享',
-      productName: '高齡犬水療提醒：穿戴救生衣與全程陪伴',
+      productName: '狗狗游泳安全提醒：穿戴救生衣與分段休息',
       review:
-        '建議高齡犬下水務必選擇水溫適中的室內溫水池，並穿戴合身支撐性佳的寵物救生衣、控制單次下水時間，結束後徹底吹乾並做好保暖。',
-      noteText: '本篇為運動與水療照護經驗分享，無特定商品銷售。'
+        '即使是體力好的成犬，下水也務必穿戴合身、腹部支撐性佳的寵物救生衣，並採「游 5～10 分鐘就上岸或上浮板休息」的分段方式，避免過度疲勞或嗆水；高齡犬則建議先評估心肺與情緒狀況，不勉強下水。',
+      noteText: '本篇為運動照護經驗分享，無特定商品銷售。'
     }
   },
   {
