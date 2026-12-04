@@ -344,6 +344,19 @@ window.DIARY_ARTICLES = [
         羋芙正值精力最旺盛的年紀，每次一進到泳池就像打開開關一樣，四隻小短腿在水裡拼命划水、追著最愛的發聲小玩具跑！因為有水的浮力把身體撐住，完全不用擔心像在陸地跑跳那樣衝擊到腰椎，就能幫她把背部與核心肌群練得結結實實。
       </p>
 
+      <div class="article-video-box" style="margin: 20px 0; text-align: center;">
+        <video 
+          src="videos/swimming-play.mp4" 
+          controls 
+          playsinline 
+          muted
+          style="width: 100%; max-width: 360px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
+        >
+          您的瀏覽器不支援影片播放。
+        </video>
+        <p style="font-size: 0.9rem; color: #7A543E; margin-top: 8px;">看到鏡頭就立刻鎖定目標！羋芙穿著救生衣一路奮力划水游過來，小短腿在水裡踢水的樣子超療癒</p>
+      </div>
+
       <div class="article-photo-box" style="margin: 20px 0; text-align: center;">
         <img 
           src="images/swimming-3.jpg" 
