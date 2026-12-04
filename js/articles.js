@@ -380,7 +380,7 @@ window.DIARY_ARTICLES = [
         很多朋友會問：「那 16 歲的 Mini 奶奶有一起游嗎？」其實這次我們<strong>沒有讓奶奶參與游泳</strong>。因為奶奶年紀大了、視力也已經退化，對陌生水域容易感到緊張，體力負荷也跟年輕成犬完全不同。
       </p>
       <p>
-        照顧不同年齡層的毛孩，最重要的就是「量力而為、不勉強」。讓體力充沛的羋芙在泳池裡快樂放電、爸爸在水中全程面對面護著她游向玩具；而高齡的 Mini 奶奶則留在家裡吹冷氣睡午覺，平時改用更溫和的「專業寵物按摩」與「居家嗅聞遊戲」來保養，各自用最適合自己的步調保持健康！
+        照顧不同年齡層的毛孩，最重要的就是「量力而為、不勉強」。讓體力充沛的羋芙在泳池裡快樂放電、老師在水中全程面對面護著她；而高齡的 Mini 奶奶則留在家裡吹冷氣睡午覺，平時改用更溫和的「專業寵物按摩」與「居家嗅聞遊戲」來保養，各自用最適合自己的步調保持健康！
       </p>
 
       <div class="article-photo-box" style="margin: 20px 0; text-align: center;">
@@ -389,7 +389,7 @@ window.DIARY_ARTICLES = [
           alt="飼主在水中面對面護著羋芙游向漂浮玩具" 
           style="width: 100%; max-width: 360px; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
         />
-        <p style="font-size: 0.9rem; color: #7A543E; margin-top: 8px;">爸爸在水中面對面守護並丟玩具引導，羋芙游得超起勁</p>
+        <p style="font-size: 0.9rem; color: #7A543E; margin-top: 8px;">老師在水中面對面引導，羋芙游得超起勁，玩具搶鏡頭!!!</p>
       </div>
 
       <div class="article-photo-box" style="margin: 20px 0; text-align: center;">
