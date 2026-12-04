@@ -85,7 +85,7 @@ window.DIARY_ARTICLES = [
     isDealerPick: true,
     summary:
       '高齡犬體溫調節能力變弱，冷氣團一來常在半夜手腳冰冷、關節僵硬。整理寵物電熱毯與遠紅外線熱敷墊的挑選重點與防低溫燙傷安全守則。',
-    coverImageUrl: 'images/cirius-heatpad.jpg',
+    coverImageUrl: 'images/mini-hero-1.jpg',
     content: `
       <p>
         隨著毛孩邁入高齡，末梢血液循環與體溫調節能力都會明顯下降。很多飼主會注意到，以前年輕時總愛趴在磁磚散熱的狗狗，年紀大了之後在秋冬或冷氣房裡，半夜耳朵與腳掌常常冰冰涼涼的，甚至出現輕微發抖或晨起關節僵硬。
@@ -178,7 +178,7 @@ window.DIARY_ARTICLES = [
     isDealerPick: false,
     summary:
       '許多高齡犬到了老年才出現裂齒或牙齒磨損，往往與年輕時啃咬過硬骨頭、硬塑膠有關。分享保護琺瑯質的「指甲按壓測試法」與舒壓替代方案。',
-    coverImageUrl: '',
+    coverImageUrl: 'images/mifu-toy.jpg',
     placeholderLabel: 'PHOTO PLACEHOLDER · 耐咬玩具實拍預留框',
     content: `
       <p>
@@ -215,7 +215,7 @@ window.DIARY_ARTICLES = [
     isDealerPick: false,
     summary:
       '模組化益智拼圖如何同時滿足 4 歲羋芙的狩獵本能，又成為 16 歲 Mini 奶奶每天最溫柔的防失智大腦互動？雙犬實測 PAWZLER 的優點解析。',
-    coverImageUrl: '',
+    coverImageUrl: 'images/mifu-toy-1.jpg',
     placeholderLabel: 'PHOTO PLACEHOLDER · PAWZLER 雙犬實測預留框',
     content: `
       <h3>核心優點</h3>
@@ -252,34 +252,64 @@ window.DIARY_ARTICLES = [
     readTime: '約 4 分鐘閱讀',
     isDealerPick: false,
     summary:
-      '臘腸犬因身形較長，脊椎與四肢保養是一輩子的課題。分享帶 4 歲羋芙與 16 歲 Mini 奶奶定期進行專業寵物按摩與體態照護的改變。',
-    coverImageUrl: '',
+      '臘腸犬因身形較長，脊椎與四肢保養是一輩子的課題。分享帶 4 歲羋芙與 16 歲 Mini 奶奶定期進行專業寵物按摩與體態照護的真實日常。',
+    coverImageUrl: 'images/massage-rehab-1.jpg',
     placeholderLabel: 'PHOTO PLACEHOLDER · 按摩與復健照護預留框',
     content: `
-      <h3>核心優點</h3>
+      <h3>為什麼我們開始重視定期按摩？</h3>
       <div class="article-tip-box">
         <ul class="article-tip-list">
           <li>深層放鬆因長期跑跳或老齡代償而緊繃的肌群。</li>
           <li>促進末梢血液循環，舒緩手腳冰冷與關節僵硬。</li>
           <li>減輕脊椎與四肢關節的代償壓力，維持活動舒適度。</li>
-          <li>透過觸診與觀察，及早察覺身體肌肉或關節的微小異狀。</li>
+          <li>透過專業老師的觸診，及早察覺肌肉或關節的微小異狀。</li>
         </ul>
       </div>
 
       <h3>雙犬實測心得：4 歲羋芙 × 16 歲 Mini 奶奶</h3>
       <p>
-        臘腸犬因為身形長，脊椎與四肢關節的保養是一輩子的功課。我們定期帶兩姊妹前往專業的寵物按摩與體態工作室（如 IG：<strong>@little_tail_2024 小尾巴</strong>）。
+        養過臘腸犬的飼主都知道，因為牠們身形長、底盤低，脊椎與四肢關節的保養幾乎是一輩子的功課。為了讓兩姊妹都能走得更長遠、更舒服，我們固定會帶牠們到專業的寵物按摩與體態工作室（IG：<strong>@little_tail_2024 小尾巴</strong>）報到。
       </p>
       <p>
-        4 歲的羋芙透過定期深層肌肉放鬆，釋放平時跑跳累積的緊繃；16 歲的 Mini 奶奶則仰賴老師輕柔的復健按摩，舒緩高齡關節僵硬與肌力流失的不適。每次按完回家，都能看到奶奶睡得特別沉穩安詳。
+        4 歲的妹妹「羋芙」平時活力充沛、愛跑愛跳，定期做深層肌肉放鬆，可以把累積在肩頸與後腿的緊繃釋放掉，預防運動傷害；而 16 歲的「Mini 奶奶」年紀大了，肌力難免流失，加上關節容易僵硬，更需要仰賴老師輕柔的復健手法來幫她舒緩不適。
       </p>
+
+      <div class="article-photo-box" style="margin: 20px 0; text-align: center;">
+        <img 
+          src="images/massage-rehab-2.jpg" 
+          alt="16 歲長毛奶油臘腸 Mini 奶奶進行寵物按摩與體態放鬆" 
+          style="width: 100%; max-width: 480px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
+        />
+        <p style="font-size: 0.9rem; color: #7A543E; margin-top: 8px;">老師用溫柔的力道幫 Mini 奶奶舒緩肩頸與前肢的緊繃肌群</p>
+      </div>
+
+      <h3>影片小紀錄：看不見卻依然熱愛探索的奶奶</h3>
+      <p>
+        很多朋友看到影片可能會好奇，為什麼奶奶在墊子上一直張著嘴「嘿嘿嘿」地喘氣？其實是因為 16 歲的她現在視力退化、已經看不見了，每次離開熟悉的家中來到外面，環境的聲音與氣味都會讓她有點小緊張。
+      </p>
+      <p>
+        但很可愛的是，她雖然緊張，卻又超級喜歡出門透氣！只要老師溫柔地撫摸、慢慢幫她把緊繃的肌肉推開，她很快就會安定下來、露出一臉享受的笑容。每次按摩完回家，都能看到奶奶睡得特別沉穩香甜，這就是我們堅持定期帶她保養的最大動力。
+      </p>
+
+      <div class="article-video-box" style="margin: 20px 0; text-align: center;">
+        <video 
+          src="videos/massage-rehab.mp4" 
+          controls 
+          playsinline 
+          muted
+          style="width: 100%; max-width: 360px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
+        >
+          您的瀏覽器不支援影片播放。
+        </video>
+        <p style="font-size: 0.9rem; color: #7A543E; margin-top: 8px;">出門雖然會緊張「嘿嘿嘿」，但被老師按一按就超享受的 Mini 奶奶</p>
+      </div>
     `,
     recommendation: {
       type: 'share',
       badge: '專業照護紀錄｜純粹分享',
       productName: '寵物按摩與體態工作室｜IG：@little_tail_2024 小尾巴',
       review:
-        '定期讓專業老師評估肌肉張力與關節活動度，再搭配居家的日常輕柔撫觸，對長身形臘腸犬的老年生活品質幫助非常大。',
+        '定期讓專業老師評估肌肉張力與關節活動度，再搭配居家的日常輕柔撫觸，看著奶奶按完回家安穩熟睡的模樣，真的覺得一切都很值得。',
       noteText: '純粹實際體驗心得分享，可於 Instagram 搜尋 @little_tail_2024 了解。'
     }
   },
