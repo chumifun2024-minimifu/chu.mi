@@ -131,7 +131,7 @@ window.DIARY_ARTICLES = [
     isDealerPick: false,
     summary:
       '當視力與聽力慢慢退化，「鼻子」往往是老犬最後依然敏銳的感官。分享每天晚飯後 15 分鐘的溫柔嗅聞互動，如何幫助大腦保持活力並安定睡眠。',
-    coverImageUrl: 'nosework-cover.jpg',
+    coverImageUrl: 'images/nosework-cover.jpg',
     placeholderLabel: 'PHOTO PLACEHOLDER · 嗅聞陪玩日常實拍預留框',
     content: `
       <p>
