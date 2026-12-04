@@ -137,6 +137,17 @@ window.DIARY_ARTICLES = [
       <p>
         面對犬類認知障礙（俗稱老犬失智），許多飼主看到毛孩在角落發呆、日夜顛倒或焦慮繞圈時，常會感到無力。其實高齡犬很多時候是因為散步時間縮短、日常刺激減少，導致大腦提早「進入休眠」。
       </p>
+      <div class="article-video-box" style="margin: 20px 0; text-align: center;">
+        <video 
+          src="videos/nosework-play.mp4" 
+          controls 
+          playsinline 
+          muted
+          style="width: 100%; max-width: 360px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
+        >
+          您的瀏覽器不支援影片播放。
+        </video>
+      </div>
       <p>
         當關節已經不適合長時間奔跑跳躍，<strong>「嗅聞」就是零衝擊、高效率的大腦體操</strong>。專注聞氣味並用鼻頭與前腳翻找零食，能同時動用判斷力與記憶力。
       </p>
