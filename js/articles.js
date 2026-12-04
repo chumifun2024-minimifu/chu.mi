@@ -278,7 +278,7 @@ window.DIARY_ARTICLES = [
         <img 
           src="images/massage-rehab-2.jpg" 
           alt="16 歲長毛奶油臘腸 Mini 奶奶進行寵物按摩與體態放鬆" 
-          style="width: 100%; max-width: 480px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
+          style="width: 100%; max-width: 360px; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
         />
         <p style="font-size: 0.9rem; color: #7A543E; margin-top: 8px;">老師用溫柔的力道幫 Mini 奶奶舒緩肩頸與前肢的緊繃肌群</p>
       </div>
