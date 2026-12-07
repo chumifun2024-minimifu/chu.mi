@@ -336,39 +336,81 @@ window.DIARY_ARTICLES = [
   /* ==================== 新增 11 篇照護專欄（保留圖片預留框） ==================== */
   {
     id: 'pawzler-nosework-puzzle',
-    title: '【益智嗅聞】不只是消耗體力！從 4 歲成犬到 16 歲老犬的嗅聞玩具優勢（PAWZLER 益智拼圖實測）',
+    title: '【益智嗅聞】不只是消耗體力！4 歲成犬與 16 歲老犬能一起玩的嗅聞拼圖（PAWZLER 實測）',
     category: '嗅聞與防失智',
     date: '2026.12.01',
-    readTime: '約 4 分鐘閱讀',
+    readTime: '約 5 分鐘閱讀',
     isDealerPick: false,
     summary:
-      '模組化益智拼圖如何同時滿足 4 歲羋芙的狩獵本能，又成為 16 歲 Mini 奶奶每天最溫柔的防失智大腦互動？雙犬實測 PAWZLER 的優點解析。',
+      '家裡同時有 4 歲活力旺盛的羋芙跟 16 歲行動慢半拍的芈倪，玩具很難一起玩？分享我們為什麼選擇「可以無限加長」的 PAWZLER 模組化益智拼圖，讓兩姊妹並肩動腦、各自破解專屬關卡！',
     coverImageUrl: 'images/mifu-toy-1.jpg',
-    placeholderLabel: 'PHOTO PLACEHOLDER · PAWZLER 雙犬實測預留框',
     content: `
-      <h3>核心優點</h3>
-      <div class="article-tip-box">
-        <ul class="article-tip-list">
-          <li>活化大腦神經迴路，延緩高齡犬認知功能退化。</li>
-          <li>提供精神專注出口，有效舒緩分離焦慮與無聊情緒。</li>
-          <li>安全、低衝擊的室內運動，下雨天或不適合久走時也能放電。</li>
-        </ul>
+      <p>
+        家裡同時養了 <strong>4 歲的羋芙</strong>跟 <strong>16 歲的芈倪</strong>，以前羋倪還可以跟羋芙搶玩具，誰都不讓誰的，現在因為有了年紀無法像以前一樣可以一起玩玩具，所以我們選擇了PAWZLER 益智拼圖!!!在挑益智玩具時我們其實遇到一個很大的困擾：一般的益智玩具尺寸固定、機關又都擠在一起，年輕動作快的羋芙三兩下就把零食掃光了，動作慢半拍、視力又退化的芈倪根本還沒聞到味道就沒得玩，久了老犬很容易有挫敗感，甚至會不小心發生護食或搶食的緊張狀況。
+      </p>
+
+      <h3>為什麼我們會選擇 PAWZLER？「可以無限加長」是最大關鍵！</h3>
+      <p>
+        後來我們發現了 <strong>PAWZLER 模組化益智拼圖</strong>，它的底座就像積木一樣<strong>可以自由拼接、無限一直加長</strong>！這個設計完全解決了雙犬家庭的痛點——我們直接幫兩姊妹拼出一條長長的專屬遊戲道，一人一邊拉開安全距離，<strong>羋芙跟芈倪可以同時並肩一起玩</strong>，誰也不會干擾誰！
+      </p>
+
+      <div class="article-video-compare" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin: 24px 0;">
+        <div style="flex: 1 1 280px; max-width: 340px; text-align: center; background: #FAF7F2; padding: 12px; border-radius: 12px; border: 1px solid #E8DFD5;">
+          <p style="font-weight: bold; color: #7A543E; margin-bottom: 8px; font-size: 0.95rem;">🐶 雙犬並肩實測｜無限加長不搶食</p>
+          <video 
+            src="videos/pawzler-sisters.mp4" 
+            autoplay
+            loop
+            muted
+            playsinline
+            style="width: 100%; border-radius: 8px;"
+          >
+            您的瀏覽器不支援影片播放。
+          </video>
+          <p style="font-size: 0.85rem; color: #5C4E44; margin-top: 8px; line-height: 1.5;">
+            拼成長條型後，4 歲羋芙（前）跟 16 歲芈倪（後）各有各的領域，安心一起玩超和諧
+          </p>
+        </div>
+
+        <div style="flex: 1 1 280px; max-width: 340px; text-align: center; background: #FAF7F2; padding: 12px; border-radius: 12px; border: 1px solid #E8DFD5;">
+          <p style="font-weight: bold; color: #7A543E; margin-bottom: 8px; font-size: 0.95rem;">🧩 機關特寫｜用鼻子與小腳動腦解鎖</p>
+          <video 
+            src="videos/pawzler-detail.mp4" 
+            autoplay
+            loop
+            muted
+            playsinline
+            style="width: 100%; border-radius: 8px;"
+          >
+            您的瀏覽器不支援影片播放。
+          </video>
+          <p style="font-size: 0.85rem; color: #5C4E44; margin-top: 8px; line-height: 1.5;">
+            推開滑蓋、掀開蓋子才能吃到零食，溫和刺激嗅覺與大腦神經迴路，羋倪蝦是很厲害的呢!!!
+          </p>
+        </div>
       </div>
 
-      <h3>雙犬實測心得：4 歲羋芙 × 16 歲 Mini 奶奶</h3>
+      <h3>從成犬到高齡犬，嗅聞益智玩具的 4 大真實優勢</h3>
       <p>
-        對於精力旺盛的 4 歲羋芙來說，PAWZLER 這類模組化嗅聞拼圖是下雨天消耗精力的神隊友，透過撥動與推開機關獲得零食，能滿足牠的狩獵本能並穩定情緒；而對 16 歲的 Mini 奶奶而言，老犬雖然體力大不如前，但嗅覺依然敏銳。
+        很多人以為帶狗狗出門散步跑一跑就夠了，但其實「用鼻子嗅聞＋動腦思考」消耗的精神能量，比單純跑步還要高出許多！這也是我們每天都會陪兩姊妹玩嗅聞拼圖的原因：
       </p>
-      <p>
-        不需要劇烈跑跳，只要趴在墊子上動動鼻子與前腳，就能刺激大腦迴路，是我們每天陪伴奶奶預防失智最溫柔的互動時光。
-      </p>
+
+      <div class="article-tip-box">
+        <p class="article-tip-title">飼主實測有感的 4 個嗅聞玩具優勢</p>
+        <ul class="article-tip-list">
+          <li><strong>活化大腦、延緩高齡犬退化：</strong>16 歲的芈倪雖然體力大不如前、視力也看不見了，但嗅覺依然非常敏銳；不用劇烈跑跳，只要趴在防滑墊上動動鼻子跟前腳推開機關，就能持續刺激大腦神經迴路，是陪伴老犬預防失智最溫柔的日常訓練。</li>
+          <li><strong>幫成犬健康放電、穩定情緒：</strong>4 歲正值精力旺盛的羋芙，透過尋找、撥動與推開機關獲得零食，能滿足天生的狩獵與覓食本能；尤其遇到下雨天不能出門散步時，玩一輪下來就像跑了一趟公園一樣滿足，情緒也會穩定很多。</li>
+          <li><strong>客製化難度，老犬成犬都能玩：</strong>因為每塊模組的機關設計不同，我們可以幫羋芙安排需要多步驟推拉的進階關卡，幫芈倪配置輕輕用鼻子一推就能打開的簡單機關，讓高齡犬也能輕鬆獲得滿滿成就感。</li>
+          <li><strong>可擴充、好拆洗更耐用：</strong>隨著毛孩越來越聰明，隨時都能再買新的擴充模組接上去保持新鮮感；而且整組都能拆開水洗清潔，不用擔心口水與零食碎屑殘留滋生細菌。</li>
+        </ul>
+      </div>
     `,
     recommendation: {
       type: 'share',
       badge: '好物推薦參考｜純粹分享',
-      productName: 'PAWZLER 模組化益智拼圖玩具',
+      productName: 'PAWZLER 模組化益智拼圖玩具（可無限擴充加長款）',
       review:
-        '可自由組合不同難度機關，能依照 4 歲成犬與 16 歲高齡犬的能力隨時調整關卡配置，不會讓老犬感到挫敗。',
+        '可以自由拼接加長、隨時調整關卡難度的設計真的太貼心！看著 4 歲羋芙專注破解難關、16 歲芈倪也開心地用鼻子拱開蓋子找零食，兩姊妹並肩一起玩的畫面，就是我們每天最療癒的時刻。',
       noteText: '好物推薦參考 PAWZLER 益智玩具，純粹好物分享（本館無販售）。'
     }
   },
