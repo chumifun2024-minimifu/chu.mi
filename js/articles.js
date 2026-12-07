@@ -343,7 +343,7 @@ window.DIARY_ARTICLES = [
     isDealerPick: false,
     summary:
       '家裡同時有 4 歲活力旺盛的羋芙跟 16 歲行動慢半拍的芈倪，玩具很難一起玩？分享我們為什麼選擇「可以無限加長」的 PAWZLER 模組化益智拼圖，讓兩姊妹並肩動腦、各自破解專屬關卡！',
-    coverImageUrl: 'images/mifu-toy-1.jpg',
+    coverImageUrl: 'images/pawzler-sisters.jpg',
     content: `
       <p>
         家裡同時養了 <strong>4 歲的羋芙</strong>跟 <strong>16 歲的芈倪</strong>，以前羋倪還可以跟羋芙搶玩具，誰都不讓誰的，現在因為有了年紀無法像以前一樣可以一起玩玩具，所以我們選擇了PAWZLER 益智拼圖!!!在挑益智玩具時我們其實遇到一個很大的困擾：一般的益智玩具尺寸固定、機關又都擠在一起，年輕動作快的羋芙三兩下就把零食掃光了，動作慢半拍、視力又退化的芈倪根本還沒聞到味道就沒得玩，久了老犬很容易有挫敗感，甚至會不小心發生護食或搶食的緊張狀況。
