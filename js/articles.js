@@ -45,9 +45,10 @@ window.DIARY_ARTICLES = [
           <p style="font-weight: bold; color: #8C4A32; margin-bottom: 8px; font-size: 0.95rem;">❌ Before｜沒貼防滑腳貼</p>
           <video 
             src="videos/paw-sticker-before.mp4" 
-            controls 
-            playsinline 
+            autoplay
+            loop
             muted
+            playsinline
             style="width: 100%; border-radius: 8px;"
           >
             您的瀏覽器不支援影片播放。
@@ -61,9 +62,10 @@ window.DIARY_ARTICLES = [
           <p style="font-weight: bold; color: #4A6B53; margin-bottom: 8px; font-size: 0.95rem;">⭕ After｜貼上防滑腳貼後</p>
           <video 
             src="videos/paw-sticker-after.mp4" 
-            controls 
-            playsinline 
+            autoplay
+            loop
             muted
+            playsinline
             style="width: 100%; border-radius: 8px;"
           >
             您的瀏覽器不支援影片播放。
@@ -117,50 +119,111 @@ window.DIARY_ARTICLES = [
   },
   {
     id: 'winter-heating-pad-guide',
-    title: '冬季關節保暖與熱敷墊挑選｜讓老狗半夜不再發抖的暖墊指南',
+    title: '冬季關節保暖與熱敷墊挑選｜從成犬日常保養到高齡犬暖墊指南',
     category: '居家防滑與保暖',
     date: '2026.11.25',
-    readTime: '約 5 分鐘閱讀',
+    readTime: '約 6 分鐘閱讀',
     isDealerPick: true,
     summary:
-      '高齡犬體溫調節能力變弱，冷氣團一來常在半夜手腳冰冷、關節僵硬。整理寵物電熱毯與遠紅外線熱敷墊的挑選重點與防低溫燙傷安全守則。',
-    coverImageUrl: 'images/mini-hero-1.jpg',
+      '身體保養與關節照護其實從「成犬時期」就該開始！分享 4 歲羋芙穿著包覆款日常保養，以及 16 歲芈倪不喜歡束縛感、改用大型款當小被子鋪蓋的真實熱敷對比與安全適應守則。',
+    coverImageUrl: 'images/heatpad-sisters.jpg',
     content: `
       <p>
-        隨著毛孩邁入高齡，末梢血液循環與體溫調節能力都會明顯下降。很多飼主會注意到，以前年輕時總愛趴在磁磚散熱的狗狗，年紀大了之後在秋冬或冷氣房裡，半夜耳朵與腳掌常常冰冰涼涼的，甚至出現輕微發抖或晨起關節僵硬。
+        很多飼主會以為「關節保養與熱敷」是等狗狗老了、走路沒力才需要做的事，但這幾年同時照顧 <strong>4 歲的羋芙</strong>與 <strong>16 歲的芈倪</strong>，我們深刻體會到：<strong>身體保養應該從成犬時期就開始一點一滴累積</strong>，而不是等到退化了才補救！
+      </p>
+      <p>
+        尤其是像臘腸犬這樣長身形、脊椎與四肢負擔較大的犬種，年輕成犬時期活動量大，日常回家後的肌肉放鬆與循環保養非常重要；而陪伴 16 歲的芈倪慢慢變老的這幾年，更明顯發現她的體溫調節能力跟年輕時差了好多，只要氣溫稍微降一點或冷氣房待久了，半夜耳朵與腳掌總是冰冰涼涼的，甚至會微微發抖、睡醒時特別僵硬。
       </p>
 
-      <figure class="article-photo-single">
-        <img src="images/cirius-heatpad.jpg" alt="韓國 Cirius Pet 遠紅外線寵物熱敷墊實拍圖">
-        <figcaption>日常照護實拍｜遠紅外線溫熱墊提供穩定溫和的保暖層，舒緩老犬腰背緊繃</figcaption>
+      <figure class="article-photo-single" style="text-align: center; margin: 20px 0;">
+        <img src="images/heatpad-sisters.jpg" alt="4歲羋芙穿著韓國Cirius Pet熱敷墊與16歲芈倪依偎休息" style="width: 100%; max-width: 480px; border-radius: 12px;">
+        <figcaption>日常照護實拍｜4 歲羋芙（右）從成犬就開始穿戴保養，16 歲芈倪（左）在旁安心依偎</figcaption>
       </figure>
 
-      <h3>一般電熱毯與遠紅外線熱敷墊的差異</h3>
+      <h3>一般電熱毯與遠紅外線熱敷墊差在哪？</h3>
       <p>
-        傳統電熱毯多靠表面發熱絲加溫，主要提升表層觸感溫度；而遠紅外線熱敷墊能提供較均勻柔和的溫熱滲透感，更適合用於照護老犬的腰背與關節保暖，不會有局部過燙的不適感。
+        一開始我們也買過一般發熱絲電熱毯，但那種主要是讓表面變燙，鋪久了容易覺得燥熱、甚至有局部過熱的疑慮；後來換成韓國 Cirius Pet 的遠紅外線熱敷墊才發現，它的溫熱感是均勻、柔和且慢慢滲透進去的，敷起來溫溫潤潤非常舒服，不會讓毛孩覺得燙或想逃跑。
+      </p>
+
+      <h3>雙犬實測對比：4 歲羋芙「穿戴式保養」 vs. 16 歲芈倪「蓋被式熱敷」</h3>
+      <p>
+        因為兩姊妹的年齡跟個性完全不同，我們替她們搭配了不同的使用方式：<strong>4 歲的羋芙</strong>從小習慣穿戴，直接幫她穿上貼合腰背與髖關節的包覆款，每次一開機沒多久，她就會舒服到自己趴下來準備睡覺；而 <strong>16 歲的芈倪</strong>年紀大了，比較不喜歡身上被束縛住的感覺，所以我們改用<strong>大型款（毯狀／大面積款）</strong>，像蓋小被子一樣直接輕輕鋪蓋在她想加強的腰背與後腿上，完全零束縛感，她每次都直接睡到翻過去！
+      </p>
+
+      <div class="article-video-compare" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin: 24px 0;">
+        <div style="flex: 1 1 280px; max-width: 340px; text-align: center; background: #FAF7F2; padding: 12px; border-radius: 12px; border: 1px solid #E8DFD5;">
+          <p style="font-weight: bold; color: #7A543E; margin-bottom: 8px; font-size: 0.95rem;">🐶 4 歲羋芙｜包覆款日常保養</p>
+          <video 
+            src="videos/heatpad-mifu.mp4" 
+            autoplay
+            loop
+            muted
+            playsinline
+            style="width: 100%; border-radius: 8px;"
+          >
+            您的瀏覽器不支援影片播放。
+          </video>
+          <p style="font-size: 0.85rem; color: #5C4E44; margin-top: 8px; line-height: 1.5;">
+            貼合腰背與後腿關節，遠紅外線溫熱感一上來，羋芙立刻放鬆趴下打盹
+          </p>
+        </div>
+
+        <div style="flex: 1 1 280px; max-width: 340px; text-align: center; background: #FAF7F2; padding: 12px; border-radius: 12px; border: 1px solid #E8DFD5;">
+          <p style="font-weight: bold; color: #7A543E; margin-bottom: 8px; font-size: 0.95rem;">🐾 16 歲芈倪｜大型款當被子鋪蓋</p>
+          <video 
+            src="videos/heatpad-mini.mp4" 
+            autoplay
+            loop
+            muted
+            playsinline
+            style="width: 100%; border-radius: 8px;"
+          >
+            您的瀏覽器不支援影片播放。
+          </video>
+          <p style="font-size: 0.85rem; color: #5C4E44; margin-top: 8px; line-height: 1.5;">
+            考量芈倪不喜歡束縛感，直接像蓋小毯子一樣鋪在加強部位，舒服到熟睡不動
+          </p>
+        </div>
+      </div>
+
+      <div class="article-photo-pair">
+        <figure class="photo-card">
+          <img src="images/heatpad-mifu-back.jpg" alt="羋芙穿戴韓國Cirius Pet熱敷墊背部與線控實拍">
+          <figcaption>實拍紀錄 01｜服貼設計不影響活動，多段定時溫控操作很直覺</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="images/heatpad-mifu-lie.jpg" alt="羋芙穿著熱敷墊側躺放鬆看鏡頭">
+          <figcaption>實拍紀錄 02｜成犬時期就建立每天 15 分鐘的放鬆保養習慣</figcaption>
+        </figure>
+      </div>
+
+      <h3>飼主實測小叮嚀：剛開始務必從「最低溫度、最短時間」慢慢適應</h3>
+      <p>
+        很多家長剛買熱敷墊回家，會想說天氣這麼冷、直接開中高溫幫毛孩暖身，但其實無論成犬或老犬，<strong>初次接觸熱敷產品時，千萬不要一開始就開高溫或敷太久</strong>。我們自己的習慣是：剛開始一定先從<strong>「最低溫度」</strong>與<strong>「最短時間（約 10～15 分鐘）」</strong>開始，在旁邊陪著她們、用手背摸摸內側確認溫度剛好微溫，讓毛孩的身體與心情慢慢習慣這份暖意，既安全又能達到最放鬆的保養效果。
       </p>
 
       <div class="article-tip-box">
-        <p class="article-tip-title">老犬熱敷墊安全挑選 4 原則</p>
+        <p class="article-tip-title">熱敷墊安全挑選與使用 4 原則</p>
         <ul class="article-tip-list">
-          <li><strong>精準恆溫與定時功能：</strong>避免睡沉後發生低溫燙傷，建議選擇低電磁波與多段控溫設計。</li>
-          <li><strong>保留床鋪「退熱區」：</strong>熱敷墊佔睡窩約 2/3 面積即可，讓狗狗覺得太暖時能自由挪動。</li>
-          <li><strong>親膚可水洗外層：</strong>老犬偶有漏尿或舔拭習慣，好拆洗、耐清潔的布料非常關鍵。</li>
-          <li><strong>電線防咬保護：</strong>尤其是雙犬或多寵家庭，有保護套的電源線更令人安心。</li>
+          <li><strong>循序漸進控溫定時：</strong>初次使用從最低溫、最短時間開始適應，選擇有精準多段控溫與自動斷電設計的款式，預防低溫燙傷。</li>
+          <li><strong>依毛孩個性選款式：</strong>習慣穿戴的成犬可選包覆款貼合關節；不喜歡束縛感的高齡犬，改用大型款直接當小被子鋪蓋最自在。</li>
+          <li><strong>親膚好清潔外層：</strong>選擇透氣網套與親膚材質，日常毛髮沾附或清潔保養都會輕鬆很多。</li>
+          <li><strong>陪伴使用與電線收納：</strong>熱敷時建議飼主在旁陪伴觀察毛孩反應，使用完畢將電源線收納整齊，雙犬家庭更安心。</li>
         </ul>
       </div>
     `,
     recommendation: {
       type: 'dealer',
       badge: '經銷嚴選｜保暖照護推薦',
-      productName: '韓國 Cirius Pet 遠紅外線寵物電熱毯',
-      productImageUrl: 'images/cirius-heatpad.jpg',
+      productName: '韓國 Cirius Pet 近紅外線寵物熱敷墊（標準款／Pro加長款／大型愛心款）',
+      productImageUrl: 'images/heatpad-sisters.jpg',
       review:
-        '韓國專利遠紅外線溫熱技術加上精準控溫與柔軟親膚材質，是 16 歲 Mini 奶奶每天離不開的專屬保養床。因為兩姊妹實測太有感，我們也正式取得台灣總代理授權經銷。',
-      productUrl: 'https://bits-things.minimifu.chatgpt.site/',
+        '韓國專利近紅外線溫熱技術加上精準多段控溫與柔軟網套設計，4 歲羋芙穿著做日常保養、16 歲芈倪用大型款當被子蓋著熟睡，從最低溫開始每天 15 分鐘，是我們家兩姊妹都離不開的必備好物。因為自己實測太有感，我們也正式取得台灣總代理授權經銷。',
+      productUrl: 'https://bits-things.minimifu.chatgpt.site/products/ce9f635e-ab6b-422c-ad90-3377211794a8',
       buttonText: '前往選物總店看看 ↗'
     }
   },
+
   {
     id: 'nosework-dementia-prevention',
     title: '預防老犬失智！每天 15 分鐘嗅聞玩具陪玩日記',
