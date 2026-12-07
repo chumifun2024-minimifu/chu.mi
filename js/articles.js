@@ -25,43 +25,82 @@ window.DIARY_ARTICLES = [
     title: '老狗居家防滑改造｜防滑腳貼與居家動線實測心得',
     category: '居家防滑與保暖',
     date: '2026.11.18',
-    readTime: '約 4 分鐘閱讀',
+    readTime: '約 5 分鐘閱讀',
     isDealerPick: true,
     summary:
-      '後腳突然往兩側滑開，往往不是狗狗偷懶，而是肌力流失加上地板太滑。整理我們幫 Mini 奶奶把居家「打滑熱區」改成安心步道的實測步驟與防滑腳貼紀錄。',
+      '看著 16 歲 芈倪 一點一滴變老，後腿漸漸沒力、在地板上打滑讓人好心疼也很擔心她會受傷。分享我們如何替她改造居家「打滑熱區」，以及有貼跟沒貼防滑腳貼的真實對比紀錄。',
     coverImageUrl: 'images/paw-sticker-1.jpg',
     content: `
       <p>
-        照顧高齡臘腸犬的這幾年，最常讓人心頭一緊的瞬間，就是看見牠想走去喝水，後腳卻在光滑地板上往兩側劈腿滑開。獸醫提醒我們，老犬後肢肌力下降後，每一次打滑都會對腰椎、髖關節與膝蓋造成額外拉扯；久了甚至會讓狗狗因為害怕跌倒而減少走動。
+        陪伴 16 歲的 芈倪 一路走來，我們是一點一滴看著她慢慢變老的。以前那個在家裡玩著玩具開開心心跑來跑去的小女生，這幾年因為年紀大了、後腿肌力慢慢流失，加上視力退化，走起路來明顯吃力許多。最讓我們心頭一緊的畫面，就是她想走去喝水或低頭聞味道時，後腳卻在光滑木地板上突然往後、往兩側滑開——每次看到她努力想站穩卻使不上力的樣子，真的好心疼，也深怕一個不小心拉傷腰椎或關節，讓她心裡產生莫名害怕。
       </p>
 
-      <h3>先做「動線健檢」，針對熱區優先防滑</h3>
+      <h3>真實影片對比：16 歲 的 芈倪 後腿無力，有貼腳貼跟沒貼到底差多少？</h3>
       <p>
-        其實不必一口氣把整間屋子鋪滿地墊，只要先找出狗狗每天反覆經過的路線，採用「熱區止滑地墊＋腳底防滑腳貼」雙軌搭配，就很容易維持清潔又安全：
+        為了芈倪找到最實際的幫助，我們決定先從「守住腳底抓地力」開始。很多朋友會問防滑腳貼到底有沒有用，我們直接拍了兩段奶奶在同一個木地板上甩動的真實對比。<strong>沒貼腳貼時</strong>，因為老犬活動力下降加上肉墊比較光滑，後腳一用力就像踩在冰上一樣往後滑掉；<strong>貼上防滑腳貼後</strong>，就算她低頭專注嗅聞、重心往前傾、甩動身體，後腳掌依然能穩穩抓住地面，是不是真的差的非常多！
+      </p>
+
+      <div class="article-video-compare" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin: 24px 0;">
+        <div style="flex: 1 1 280px; max-width: 340px; text-align: center; background: #FAF7F2; padding: 12px; border-radius: 12px; border: 1px solid #E8DFD5;">
+          <p style="font-weight: bold; color: #8C4A32; margin-bottom: 8px; font-size: 0.95rem;">❌ Before｜沒貼防滑腳貼</p>
+          <video 
+            src="videos/paw-sticker-before.mp4" 
+            controls 
+            playsinline 
+            muted
+            style="width: 100%; border-radius: 8px;"
+          >
+            您的瀏覽器不支援影片播放。
+          </video>
+          <p style="font-size: 0.85rem; color: #5C4E44; margin-top: 8px; line-height: 1.5;">
+            後腿肌力不足加上肉墊沒摩擦力，一施力腳掌就明顯往後滑開，站都站不穩
+          </p>
+        </div>
+
+        <div style="flex: 1 1 280px; max-width: 340px; text-align: center; background: #FAF7F2; padding: 12px; border-radius: 12px; border: 1px solid #E8DFD5;">
+          <p style="font-weight: bold; color: #4A6B53; margin-bottom: 8px; font-size: 0.95rem;">⭕ After｜貼上防滑腳貼後</p>
+          <video 
+            src="videos/paw-sticker-after.mp4" 
+            controls 
+            playsinline 
+            muted
+            style="width: 100%; border-radius: 8px;"
+          >
+            您的瀏覽器不支援影片播放。
+          </video>
+          <p style="font-size: 0.85rem; color: #5C4E44; margin-top: 8px; line-height: 1.5;">
+            腳底有了止滑顆粒支撐，低頭聞嗅與跨步時後腳能穩穩撐住不打滑
+          </p>
+        </div>
+      </div>
+
+      <h3>不用整間屋子重鋪！先觀察毛孩的「打滑熱區」慢慢改</h3>
+      <p>
+        一開始我們也以為要把家裡地板全部鋪滿地墊，後來實際觀察奶奶每天的生活動線才發現，只要針對她最常經過、最容易重心不穩的幾個點加強，再搭配腳底防滑腳貼，不但好清潔，芈倪走起來也安心很多：
       </p>
 
       <div class="article-tip-box">
-        <p class="article-tip-title">居家優先改造的 3 個動線節點</p>
+        <p class="article-tip-title">我們家優先改造的 3 個安心節點</p>
         <ul class="article-tip-list">
-          <li><strong>睡窩起身處：</strong>睡醒關節較僵硬，床邊 1 公尺內確保踩踏穩固。</li>
-          <li><strong>飯碗與水碗下方：</strong>低頭進食與喝水時重心前移，後腳需要穩固支撐點。</li>
-          <li><strong>走廊轉彎處與門檻：</strong>轉向最容易側滑，用防滑地墊串連成安心通道。</li>
+          <li><strong>睡窩起身的第一步：</strong>剛睡醒時老犬關節最僵硬，床邊 1 公尺內一定要讓她踩得穩、好借力。</li>
+          <li><strong>飯碗與水碗站立區：</strong>低頭吃飯喝水時重心會往前壓，後腳如果沒支撐點很容易往後劈腿。</li>
+          <li><strong>走廊轉彎與出入口：</strong>看不見的奶奶轉彎時容易側滑，用止滑墊幫她連成一條安全的散步小徑。</li>
         </ul>
       </div>
 
-      <h3>實拍對照：防滑腳貼黏貼位置與抓地力觀察</h3>
+      <h3>飼主實測小叮嚀：這樣貼更服貼、更耐穿</h3>
       <p>
-        室內動線之外，帶去醫院診間或踏上磁磚地面時，防滑腳貼就是守住足部抓地力的最後一道防線。貼之前先修剪腳底多餘雜毛並擦乾肉墊油脂，服貼度會更好。
+        有了防滑腳貼之後，不只是在家裡，連帶芈倪出門去按摩工作室、洗澡或動物醫院踏上木地板、磁磚地時，我們也放心很多。建議大家在貼之前，先幫毛孩把腳底縫隙的雜毛修剪乾淨、用濕紙巾擦掉肉墊上的灰塵與油脂並完全擦乾，貼上去後輕輕按壓 5～10 秒，服貼度會好非常多，也不容易捲邊喔！
       </p>
 
       <div class="article-photo-pair">
         <figure class="photo-card">
           <img src="images/paw-sticker-1.jpg" alt="老犬居家防滑腳貼實拍圖一">
-          <figcaption>實拍紀錄 01｜修剪腳底雜毛後貼合肉墊，提供穩定摩擦力</figcaption>
+          <figcaption>實拍紀錄 01｜修剪腳底雜毛後貼合肉墊，給老犬最直接的抓地力</figcaption>
         </figure>
         <figure class="photo-card">
           <img src="images/paw-sticker-2.jpg" alt="老犬居家防滑腳貼實拍圖二">
-          <figcaption>實拍紀錄 02｜站立與轉身時腳掌著地更踏實，減少後腳打滑</figcaption>
+          <figcaption>實拍紀錄 02｜站立與轉身時腳掌著地更踏實，減少後腳打滑拉傷</figcaption>
         </figure>
       </div>
     `,
@@ -71,7 +110,7 @@ window.DIARY_ARTICLES = [
       productName: 'LOOBANI 透氣防滑腳貼（高齡犬友善止滑款）',
       productImageUrl: 'images/paw-sticker-2.jpg',
       review:
-        '矽膠止滑顆粒抓地力穩固，背膠溫和不傷肉墊、撕除不易殘膠，且透氣設計不影響狗狗腳掌散熱，是家裡 16 歲 Mini 奶奶日常最實用的居家防護。',
+        '矽膠止滑顆粒抓地力非常穩，背膠溫和不傷肉墊、撕下來也不容易殘膠，加上透氣網布設計不會悶住腳掌散熱。芈倪其實是很活潑的小女孩，看著 16 歲 芈倪 貼上後走路不再滑倒、願意多走幾步，真的是我們照顧高齡犬最離不開的必備好物。',
       productUrl: 'https://bits-things.minimifu.chatgpt.site/',
       buttonText: '前往選物總店看看 ↗'
     }
