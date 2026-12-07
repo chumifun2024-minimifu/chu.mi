@@ -226,48 +226,79 @@ window.DIARY_ARTICLES = [
 
   {
     id: 'nosework-dementia-prevention',
-    title: '預防老犬失智！每天 15 分鐘嗅聞玩具陪玩日記',
+    title: '預防老犬失智！每天 15 分鐘嗅聞玩具陪玩日記：陪 16 歲芈倪安定情緒的真實紀錄',
     category: '嗅聞與防失智',
     date: '2026.11.28',
-    readTime: '約 4 分鐘閱讀',
+    readTime: '約 5 分鐘閱讀',
     isDealerPick: false,
     summary:
-      '當視力與聽力慢慢退化，「鼻子」往往是老犬最後依然敏銳的感官。分享每天晚飯後 15 分鐘的溫柔嗅聞互動，如何幫助大腦保持活力並安定睡眠。',
+      '當視力退化、散步時間縮短，「鼻子」就是 16 歲芈倪探索世界最後也最敏銳的感官。分享我們遇到老犬焦慮繞圈、發呆或淺眠時，如何透過每天晚飯後 15 分鐘的溫柔嗅聞陪玩來緩解並活化大腦。',
     coverImageUrl: 'images/nosework-cover.jpg',
-    placeholderLabel: 'PHOTO PLACEHOLDER · 嗅聞陪玩日常實拍預留框',
     content: `
       <p>
-        面對犬類認知障礙（俗稱老犬失智），許多飼主看到毛孩在角落發呆、日夜顛倒或焦慮繞圈時，常會感到無力。其實高齡犬很多時候是因為散步時間縮短、日常刺激減少，導致大腦提早「進入休眠」。
+        照顧 <strong>16 歲的芈倪</strong>這幾年，隨著她的視力慢慢看不見、後腿體力也不像年輕時能出門走很久，我們曾遇過一段讓全家人很揪心的時期——有時候她會對著牆角發呆、在客廳無目的地走著，甚至到了半夜時間錯亂不睡覺。
       </p>
-      <div class="article-video-box" style="margin: 20px 0; text-align: center;">
-        <video 
-          src="videos/nosework-play.mp4" 
-          controls 
-          playsinline 
-          muted
-          style="width: 100%; max-width: 360px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);"
-        >
-          您的瀏覽器不支援影片播放。
-        </video>
-      </div>
       <p>
-        當關節已經不適合長時間奔跑跳躍，<strong>「嗅聞」就是零衝擊、高效率的大腦體操</strong>。專注聞氣味並用鼻頭與前腳翻找零食，能同時動用判斷力與記憶力。
+        後來請教獸醫與照護專家才知道，許多高齡犬出現這類早期認知退化（俗稱老犬失智）的徵兆，並不全是因為生病，很多時候是因為<strong>眼睛看不見、散步與探索的時間大幅縮短，日常感官刺激變少，讓大腦提早「無聊到進入休眠」</strong>，加上看不見環境而產生了不安感。
+        不過我覺得羋倪還沒有失智，所以我要先預防預防!!!
       </p>
+
+      <div class="article-video-compare" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin: 24px 0;">
+        <div style="flex: 1 1 280px; max-width: 340px; text-align: center; background: #FAF7F2; padding: 12px; border-radius: 12px; border: 1px solid #E8DFD5;">
+          <p style="font-weight: bold; color: #7A543E; margin-bottom: 8px; font-size: 0.95rem;">👃 嗅聞陪玩日常｜用鼻子重新認識世界</p>
+          <video 
+            src="videos/nosework-play.mp4" 
+            autoplay
+            loop
+            muted
+            playsinline
+            style="width: 100%; border-radius: 8px;"
+          >
+            您的瀏覽器不支援影片播放。
+          </video>
+          <p style="font-size: 0.85rem; color: #5C4E44; margin-top: 8px; line-height: 1.5;">
+            不用劇烈跑跳，專注用鼻子嗅聞翻找零食，就是老犬最溫和的大腦體操
+          </p>
+        </div>
+
+        <div style="flex: 1 1 280px; max-width: 340px; text-align: center; background: #FAF7F2; padding: 12px; border-radius: 12px; border: 1px solid #E8DFD5;">
+          <p style="font-weight: bold; color: #7A543E; margin-bottom: 8px; font-size: 0.95rem;">🐶 雙犬溫馨互動｜4 歲羋芙陪著一起玩</p>
+          <video 
+            src="videos/pawzler-sisters.mp4" 
+            autoplay
+            loop
+            muted
+            playsinline
+            style="width: 100%; border-radius: 8px;"
+          >
+            您的瀏覽器不支援影片播放。
+          </video>
+          <p style="font-size: 0.85rem; color: #5C4E44; margin-top: 8px; line-height: 1.5;">
+            晚飯後陪芈倪跟羋芙一起玩 15 分鐘，動動腦之後晚上睡得特別沉穩
+          </p>
+        </div>
+      </div>
+
+      <h3>我們怎麼改善？把「每天晚飯後 15 分鐘」變成專屬嗅聞時光</h3>
+      <p>
+        既然關節已經不適合長時間奔跑跳躍，我們就改用她最敏銳的「嗅覺」來替大腦做運動！<strong>「嗅聞」對高齡犬來說，是零關節衝擊、卻能高效率活化神經迴路的大腦體操</strong>。當芈倪專注聞著零食氣味、思考怎麼用鼻頭與前腳把食物撥出來時，大腦必須同時動用判斷力與記憶力，專注力一集中，原本焦慮繞圈的情緒就會自然安定下來。
+      </p>
+
       <div class="article-tip-box">
-        <p class="article-tip-title">高齡犬嗅聞陪玩 3 個溫柔技巧</p>
+        <p class="article-tip-title">陪伴高齡犬嗅聞互動的 3 個溫柔技巧</p>
         <ul class="article-tip-list">
-          <li><strong>難度從「一眼看得到」開始：</strong>避免過難產生挫折，先讓牠輕鬆成功建立成就感。</li>
-          <li><strong>選擇柔軟不磨鼻的材質：</strong>保護老犬較敏感乾燥的鼻頭與牙齦。</li>
-          <li><strong>每次 10～15 分鐘即可：</strong>在情緒最愉悅時結束並給予溫柔撫摸。</li>
+          <li><strong>難度從「一聞就找得到」開始：</strong>看不見的老犬最怕挫折感！剛開始可以把零食放在最淺層、氣味最明顯的地方，先讓她輕鬆成功、建立自信，再慢慢增加一點點小機關。</li>
+          <li><strong>選擇柔軟、圓滑不磨鼻的材質：</strong>高齡犬的鼻頭比較乾燥敏感，建議挑選柔軟布料嗅聞墊，或是邊角圓潤光滑的益智玩具，避免反覆摩擦受傷。</li>
+          <li><strong>每天 10～15 分鐘剛剛好：</strong>老犬專注思考其實很耗精神，不需要玩太久；在情緒最開心、剛找到零食最有成就感的時候結束，並給她大大的口頭稱讚與溫柔撫摸。</li>
         </ul>
       </div>
     `,
     recommendation: {
       type: 'share',
       badge: '飼主日常筆記｜純粹分享',
-      productName: '低挫折嗅聞互動練習',
+      productName: '每天 15 分鐘低挫折嗅聞互動練習',
       review:
-        '只要晚飯後花 15 分鐘陪奶奶玩嗅聞遊戲，不僅大腦獲得溫和刺激，夜晚睡得更沉穩，焦慮嗚咽的次數也明顯減少。',
+        '持續每天晚飯後花 15 分鐘陪 16 歲芈倪玩嗅聞遊戲後，我們明顯感覺到她白天精神變好了、半夜睡得更沉穩，原本焦慮繞圈與嗚咽的次數也減少非常多，是最溫暖也最實用的居家陪伴方式。',
       noteText: '本篇為日常照護方法分享，文內無特定販售商品。'
     }
   },
